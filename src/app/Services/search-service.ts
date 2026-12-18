@@ -4,6 +4,7 @@ import { Suggestioninterface } from '../Interfaces/suggestioninterface';
 import { PagedResult, ProductInterface } from '../Interfaces/product-interface';
 import { Observable } from 'rxjs';
 import { ProductResponse } from '../Interfaces/searchlayout-interface';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -12,11 +13,11 @@ export class SearchService {
   http = inject(HttpClient);
 
   getSuggestionResult(Query:string ):Observable<Suggestioninterface[]>{
-    const url = `https://uecommercestore.runasp.net/SearchSuggestions?searchSuggestion=${Query}`;
+    const url = `${environment.apiUrl}SearchSuggestions?searchSuggestion=${Query}`;
    return this.http.get<Suggestioninterface[]>(url)
   }
   getSearchedProducts(pageNumber:number,pageSize:number,searchTerm:string,sortBy:string,SortDescending:boolean): Observable<ProductResponse>{
-    const url = `https://uecommercestore.runasp.net/Products`;
+    const url = `${environment.apiUrl}Products`;
     const params = new HttpParams()
     .set('PageNumber',pageNumber.toString())
     .set('PageSize',pageSize.toString())

@@ -1,14 +1,15 @@
-<div class="card p-0! overflow-hidden rounded-2xl shadow-lg border border-surface-200 dark:border-surface-700">
-    <div class="flex flex-col md:flex-row">
+<main class="signin-page">
+<div class="card signin-card p-0! overflow-hidden rounded-2xl shadow-lg">
+    <div class="signin-layout flex flex-col md:flex-row">
         <!-- Login Side -->
-        <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="w-full md:w-5/12 flex flex-col items-center justify-center gap-4 py-10 px-6">
-            <div class="flex flex-col items-center gap-1 mb-2">
+        <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="signin-form w-full md:w-5/12 flex flex-col items-center justify-center gap-4 py-10 px-6">
+            <div class="signin-heading flex flex-col items-center gap-1 mb-2">
                 <i class="pi pi-lock text-3xl text-primary-500"></i>
                 <span class="text-xl font-semibold text-surface-900 dark:text-surface-0">Welcome Back</span>
                 <span class="text-sm text-surface-500 text-center">Log in to continue to your account</span>
             </div>
 
-            <div class="flex flex-col gap-2 w-full max-w-[17.35rem]">
+            <div class="signin-field signin-field--email flex flex-col gap-2 w-full max-w-[17.35rem]">
                 <label for="email" class="text-sm font-medium">Username</label>
                 <span class="p-input-icon-left w-full">
                     <i class="pi pi-user"></i>
@@ -33,7 +34,7 @@
                 }
             </div>
 
-            <div class="flex flex-col gap-2 w-full max-w-[17.35rem]">
+            <div class="signin-field signin-field--password flex flex-col gap-2 w-full max-w-[17.35rem]">
                 <div class="flex justify-between items-center">
                     <label for="password" class="text-sm font-medium">Password</label>
                     <a href="#" class="text-xs text-primary-500 hover:underline">Forgot?</a>
@@ -65,7 +66,7 @@
                 type="submit"
                 label="Login"
                 icon="pi pi-user"
-                class="w-full max-w-[17.35rem] mt-2"
+                class="signin-submit w-full max-w-[17.35rem] mt-2"
                 styleClass="w-full mx-auto !py-3 !font-semibold !rounded-lg"
             />
         </form>
@@ -81,14 +82,15 @@
         </div>
 
         <!-- Sign Up Side -->
-        <div class="w-full md:w-5/12 flex flex-col items-center justify-center gap-4 py-10 px-6 ">
-            <div class="flex flex-col items-center gap-1 mb-2 text-center">
-                <i class="pi pi-sparkles text-3xl text-green-500"></i>
+        <div class="signin-promo w-full md:w-5/12 flex flex-col items-center justify-center gap-4 py-10 px-6 ">
+            <div class="signin-promo__heading flex flex-col items-center gap-1 mb-2 text-center">
+                <i class="pi pi-sparkles text-3xl text-purple-500"></i>
                 <span class="text-xl font-semibold text-surface-900 dark:text-surface-0">New Here?</span>
                 <span class="text-sm text-surface-500">Create an account, it only takes a minute</span>
             </div>
 
-            <p-button (click)="gotosignup()" label="Sign Up" icon="pi pi-user-plus" severity="success" class="w-full max-w-[17.35rem]" styleClass="w-full mx-auto !py-3 !font-semibold !rounded-lg" outlined="true" />
+            <p-button (click)="gotosignup()" label="Sign Up" icon="pi pi-user-plus" severity="primary" class="w-full max-w-[17.35rem]" styleClass="w-full mx-auto !py-3 !font-semibold !rounded-lg" outlined="true" />
         </div>
     </div>
 </div>
+</main>

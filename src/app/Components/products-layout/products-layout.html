@@ -1,101 +1,144 @@
-@if(loading()){
-  <p-progressbar mode="indeterminate" [style]="{ height: '6px' }" />
-}
-@else {
-<div class="card" >
-  <p-dataview #dv [value]="products()" [layout]="layout">
-    <ng-template #header>
-      <div class="flex justify-end">
-        <p-selectbutton [(ngModel)]="layout" [options]="options" [allowEmpty]="false">
-          <ng-template #item let-item>
-            <i class="pi " [ngClass]="{ 'pi-bars': item === 'list', 'pi-table': item === 'grid' }"></i>
-          </ng-template>
-        </p-selectbutton>
+<main class="catalog">
+  <section class="catalog-hero" aria-labelledby="catalog-hero-title">
+    <div class="catalog-hero__copy">
+      <p class="catalog-eyebrow"><i class="pi pi-sparkles" aria-hidden="true"></i> Thoughtfully picked for you</p>
+      <h1 id="catalog-hero-title">Find your next favorite.</h1>
+      <p>Everyday essentials, standout finds, and little things worth discovering.</p>
+    </div>
+    <div class="catalog-hero__art" aria-hidden="true">
+      <span class="catalog-hero__glow"></span>
+      <i class="pi pi-shopping-bag catalog-hero__bag"></i>
+      <i class="pi pi-star-fill catalog-hero__star"></i>
+      <span class="catalog-hero__spark"></span>
+    </div>
+  </section>
+
+  <section class="products-section" aria-labelledby="products-heading">
+    <div class="products-heading">
+      <div>
+        <p class="catalog-eyebrow">The collection</p>
+        <h2 id="products-heading">Shop all products</h2>
       </div>
-    </ng-template>
-    <ng-template #list let-items>
-      <div *ngFor="let item of items; let first = first" >
-        <div class="flex flex-col sm:flex-row sm:items-center p-6 gap-4"
-          [ngClass]="{ 'border-t border-surface-200 dark:border-surface-700': !first }" (click)="GotoDetails(item.id)">
-          <div class="md:w-40 relative" >
-            <img class="block xl:block mx-auto rounded w-full" [src]="getMainImage(item)" [alt]="item.name"   />
-            <p-tag [value]="item.stockQuantity > 0 ? 'In Stock' : 'Out of Stock'"
-              [severity]="getSeverity(item.stockQuantity)" class="absolute dark:bg-surface-900!" [style.left.px]="4"
-              [style.top.px]="4" />
-          </div>
-          <div class="flex flex-col md:flex-row justify-between md:items-center flex-1 gap-6">
-            <div class="flex flex-row md:flex-col justify-between items-start gap-2" >
-              <div>
-                <span class="font-medium text-surface-500 dark:text-surface-400 text-sm"></span>
-                <div class="text-lg font-medium mt-2">{{ item.name }}</div>
-              </div>
-              <div class="bg-surface-100 p-1" style="border-radius: 30px" >
-                <div class="bg-surface-0 flex items-center gap-2 justify-center py-1 px-2"
-                  style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)">
-                  <span class="text-surface-900 font-medium text-sm">{{ item.rating }}</span>
-                  <i class="pi pi-star-fill text-yellow-500"></i>
-                </div>
-              </div>
-            </div>
-            <div class="flex flex-col md:items-end gap-8">
-              <span class="text-xl font-semibold">{{ item.price | currency: 'USD' }}</span>
-              <div class="flex flex-row-reverse md:flex-row gap-2">
-                <button pButton icon="pi pi-heart" [outlined]="true"></button>
-                <button pButton icon="pi pi-shopping-cart" label="Buy Now"
-                  [disabled]="item.inventoryStatus === 'OUTOFSTOCK'"
-                  class="flex-auto md:flex-initial whitespace-nowrap" (click)="GotoDetails(item.id)"></button>
-              </div>
-            </div>
-          </div>
-        </div>
+      @if (!loading() && !error()) {
+        <span class="products-heading__count">{{ totalRecords }} items</span>
+      }
+    </div>
+
+    <div class="catalog-toolbar">
+      <p class="catalog-toolbar__hint">Made for your everyday</p>
+      <p-selectbutton
+        [(ngModel)]="layout"
+        [options]="layoutOptions"
+        [allowEmpty]="false"
+        aria-label="Product layout"
+      >
+        <ng-template #item let-item>
+          <i
+            class="pi"
+            [class.pi-th-large]="item === 'grid'"
+            [class.pi-bars]="item === 'list'"
+            aria-hidden="true"
+          ></i>
+          <span class="visually-hidden">{{ item }} view</span>
+        </ng-template>
+      </p-selectbutton>
+    </div>
+
+    @if (loading()) {
+      <div class="product-grid" aria-label="Loading products" aria-busy="true">
+        @for (item of skeletonItems; track item) {
+          <article class="product-skeleton">
+            <div class="product-skeleton__image"></div>
+            <div class="product-skeleton__line product-skeleton__line--short"></div>
+            <div class="product-skeleton__line"></div>
+            <div class="product-skeleton__line product-skeleton__line--price"></div>
+          </article>
+        }
       </div>
-    </ng-template>
-    <ng-template #grid let-items>
-      <div class="grid gap-4" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
-        <div *ngFor="let product of items" class="p-2">
-          <div
-            class="min-h-55 p-6 border border-surface-200 dark:border-surface-700 bg-surface-0 dark:bg-surface-900 rounded flex flex-col">
-            <div class="bg-surface-50 flex justify-center rounded p-4" (click)="GotoDetails(product.id)">
-              <div class="relative mx-auto">
-                <img class="rounded w-full" [src]="getMainImage(product)" [alt]="product.name"
-                  style="max-width: 200px ;max-height : 200px" />
-                <p-tag
-                  [value]="product.stockQuantity > 10 ? 'In Stock' : product.stockQuantity > 0 ? 'low stock' : 'Out of Stock'"
-                  [severity]="getSeverity(product.stockQuantity)" class="absolute dark:bg-surface-900!"
-                  [style.left.px]="-25" [style.top.px]="-12" />
-              </div>
-            </div>
-            <div class="pt-6">
-              <div class="flex flex-row justify-between products-start gap-2">
-                <div>
-                  <span class="font-medium text-surface-500 dark:text-surface-400 text-sm"></span>
-                  <div class="text-lg font-medium mt-1">{{ product.name }}</div>
-                </div>
-                <div class="bg-surface-100 p-1" style="border-radius: 30px; height:100%">
-                  <div class="bg-surface-0 flex products-center gap-2 justify-center py-1 px-2"
-                    style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)">
-                    <span class="text-surface-900 font-medium text-sm">{{ product.rating }}</span>
-                    <i class="pi pi-star-fill text-yellow-500"></i>
-                  </div>
-                </div>
-              </div>
-              <div class="flex flex-col gap-6 mt-6">
-                <span class="text-2xl font-semibold">{{ product.price | currency: 'USD' }}</span>
-                <div class="flex gap-2">
-                  <button pButton icon="pi pi-shopping-cart" label="Buy Now" [disabled]="product.isAvailable === false"
-                    class="flex-auto whitespace-nowrap"></button>
-                  <button pButton icon="pi pi-heart" outlined></button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    } @else if (error()) {
+      <div class="catalog-message" role="alert">
+        <span class="catalog-message__icon"><i class="pi pi-wifi" aria-hidden="true"></i></span>
+        <h3>Products are taking a break</h3>
+        <p>{{ error() }}</p>
+        <button type="button" class="catalog-button" (click)="loadProducts(first / rows + 1, rows)">
+          <i class="pi pi-refresh" aria-hidden="true"></i>
+          Try again
+        </button>
       </div>
-    </ng-template>
-  </p-dataview>
-  <div class="card flex justify-center">
-    <p-paginator (onPageChange)="onPageChange($event)" [first]="first" [rows]="rows" [totalRecords]="120"
-      [rowsPerPageOptions]="[10, 20, 30]" />
-  </div>
-</div>
-}
+    } @else if (products().length === 0) {
+      <div class="catalog-message">
+        <span class="catalog-message__icon"><i class="pi pi-inbox" aria-hidden="true"></i></span>
+        <h3>Nothing to show just yet</h3>
+        <p>There are no products available at the moment. Please check back soon.</p>
+      </div>
+    } @else {
+      <div class="product-grid" [class.product-grid--list]="layout === 'list'">
+        @for (product of products(); track product.id) {
+          <article class="product-card" [class.product-card--unavailable]="getSeverity(product) === 'danger'">
+            <a
+              class="product-card__image-link"
+              [routerLink]="['/product-details', product.id]"
+              [attr.aria-label]="'View ' + product.name"
+            >
+              <div class="product-card__image-wrap">
+                <img
+                  class="product-card__image"
+                  [src]="getMainImage(product)"
+                  [alt]="product.name"
+                  loading="lazy"
+                  decoding="async"
+                  (error)="onImageError($event)"
+                />
+              </div>
+            </a>
+
+            <div class="product-card__body">
+              <div class="product-card__meta">
+                <span class="product-card__category">{{ getCategoryName(product) }}</span>
+                <span class="product-card__rating" [attr.aria-label]="product.rating + ' out of 5 stars'">
+                  <i class="pi pi-star-fill" aria-hidden="true"></i>
+                  {{ product.rating | number: '1.1-1' }}
+                </span>
+              </div>
+              <h3 class="product-card__title">{{ product.name }}</h3>
+              <p class="product-card__description">{{ product.description }}</p>
+              <p
+                class="inventory-status"
+                [class.inventory-status--low]="getSeverity(product) === 'warn'"
+                [class.inventory-status--sold-out]="getSeverity(product) === 'danger'"
+              >
+                {{ getInventoryLabel(product) }}
+              </p>
+              <div class="product-card__footer">
+                <span class="product-card__price">{{ product.price | currency: 'PKR':'Rs. ':'1.0-0' }}</span>
+                <button
+                  type="button"
+                  class="product-card__action"
+                  (click)="GotoDetails(product.id)"
+                  [attr.aria-label]="'View details for ' + product.name"
+                >
+                  View details
+                  <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+    }
+
+    @if (totalRecords > 0) {
+      <p-paginator
+        class="catalog-paginator"
+        (onPageChange)="onPageChange($event)"
+        [first]="first"
+        [rows]="rows"
+        [totalRecords]="totalRecords"
+        [rowsPerPageOptions]="[10, 20, 30]"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="{first}–{last} of {totalRecords}"
+      ></p-paginator>
+    }
+  </section>
+</main>

@@ -9,7 +9,7 @@ export interface ProductInterface {
   stockQuantity: number;
   rating: number;
   images: ProductImage[];
-  categories: string[];
+  categories?: string[];
 }
 export interface ProductImage {
   id: number;

@@ -1,20 +1,20 @@
 <p-toast />
 
-<div class="flex items-center justify-center min-h-screen bg-surface-50 dark:bg-surface-900 px-4">
-    <div class="card !p-0 w-full max-w-md overflow-hidden rounded-2xl shadow-lg border border-surface-200 dark:border-surface-700">
+<div class="signup-page flex items-center justify-center min-h-screen px-4">
+    <div class="signup-card card !p-0 w-full max-w-md overflow-hidden rounded-2xl shadow-lg">
 
         <!-- Header -->
-        <div class="flex flex-col items-center gap-1 text-center pt-10 pb-4 px-6 bg-surface-50 dark:bg-surface-800/40">
-            <i class="pi pi-sparkles text-3xl text-green-500 mb-1"></i>
+        <div class="signup-heading flex flex-col items-center gap-1 text-center pt-10 pb-4 px-6">
+            <i class="pi pi-sparkles text-3xl text-purple-500 mb-1"></i>
             <span class="text-xl font-semibold text-surface-900 dark:text-surface-0">Create your account</span>
             <span class="text-sm text-surface-500">Join us — it only takes a minute</span>
         </div>
 
         <!-- Form -->
-        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-4 px-8 py-8">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="signup-form flex flex-col gap-4 px-8 py-8">
 
             <!-- Full Name -->
-            <div class="flex flex-col gap-2">
+            <div class="signup-field signup-field--name flex flex-col gap-2">
                 <label for="fullName" class="text-sm font-medium">Full Name</label>
                 <input
                     pInputText
@@ -36,7 +36,7 @@
 
 
             <!-- Email -->
-            <div class="flex flex-col gap-2">
+            <div class="signup-field signup-field--email flex flex-col gap-2">
                 <label for="email" class="text-sm font-medium">Email</label>
                 <input
                     pInputText
@@ -56,7 +56,7 @@
             </div>
 
             <!-- Password -->
-            <div class="flex flex-col gap-2">
+            <div class="signup-field signup-field--password flex flex-col gap-2">
                 <label for="password" class="text-sm font-medium">Password</label>
                 <p-password
                     inputId="password"
@@ -98,8 +98,9 @@
                 type="submit"
                 label="Create Account"
                 icon="pi pi-user-plus"
-                severity="success"
+                severity="primary"
                 [loading]="loading()"
+                class="signup-submit"
                 styleClass="w-full !py-3 !font-semibold !rounded-lg mt-2"
             />
 

@@ -2,6 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { CartItemsInterface } from '../Interfaces/cart-items-interface';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -9,7 +10,7 @@ import { Observable } from 'rxjs';
 export class CartService {
   private http = inject(HttpClient)
   getCartItems(cartId: number): Observable<CartItemsInterface[]> {
-    const url = `https://uecommercestore.runasp.net/api/Cart/GetCartItems`;
+    const url = `${environment.apiUrl}api/Cart/GetCartItems`;
     const queryparams = new HttpParams().set('cartId', cartId)
     return this.http.get<CartItemsInterface[]>(
       url, {
@@ -18,7 +19,7 @@ export class CartService {
     );
   }
   AddToCart(productId: number) {
-    const url = `https://uecommercestore.runasp.net/api/Cart/AddItemToCart`;
+    const url = `${environment.apiUrl}api/Cart/AddItemToCart`;
     // 1. Define your request body payload
     const body = {
       id: 0,
@@ -33,7 +34,7 @@ export class CartService {
     })
   }
   DeleteItemFromCart(cartId: number, productId: number) {
-    const url = `https://uecommercestore.runasp.net/api/Cart/RemoveItemFromCart`;
+    const url = `${environment.apiUrl}api/Cart/RemoveItemFromCart`;
     const queryParams = new HttpParams()
       .set('cartId', Number(cartId))
       .set('productId', productId)

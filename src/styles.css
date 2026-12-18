@@ -1,3 +1,253 @@
 @import "tailwindcss";
 @import "tailwindcss-primeui";
 @import "primeicons/primeicons.css";
+
+@custom-variant dark (&:where(.app-dark, .app-dark *));
+
+:root {
+  color-scheme: light;
+  --p-primary-50: #faf5ff;
+  --p-primary-100: #f3e8ff;
+  --p-primary-200: #e9d5ff;
+  --p-primary-300: #d8b4fe;
+  --p-primary-400: #c084fc;
+  --p-primary-500: #a855f7;
+  --p-primary-600: #9333ea;
+  --p-primary-700: #7e22ce;
+  --p-primary-800: #6b21a8;
+  --p-primary-900: #581c87;
+  --p-primary-950: #3b0764;
+  --p-primary-color: #7e22ce;
+  --p-primary-contrast-color: #fff;
+  --p-primary-hover-color: #6b21a8;
+  --p-primary-active-color: #581c87;
+  background: #faf8fc;
+}
+
+:root.app-dark {
+  --app-dark-bg: #000;
+  --app-dark-surface: #0b0a0d;
+  --app-dark-surface-raised: #131018;
+  --app-dark-surface-hover: #21172b;
+  --app-dark-border: #332440;
+  --app-dark-accent: #c084fc;
+  --app-dark-accent-strong: #a855f7;
+  --app-dark-accent-hover: #9333ea;
+  --app-dark-accent-soft: #2a1b38;
+  --app-dark-text: #f8f5fb;
+  --app-dark-muted: #c4b5d3;
+  --p-primary-50: #faf5ff;
+  --p-primary-100: #f3e8ff;
+  --p-primary-200: #e9d5ff;
+  --p-primary-300: #d8b4fe;
+  --p-primary-400: #c084fc;
+  --p-primary-500: #a855f7;
+  --p-primary-600: #9333ea;
+  --p-primary-700: #7e22ce;
+  --p-primary-800: #6b21a8;
+  --p-primary-900: #581c87;
+  --p-primary-950: #3b0764;
+  --p-primary-color: #a855f7;
+  --p-primary-contrast-color: #fff;
+  --p-primary-hover-color: #9333ea;
+  --p-primary-active-color: #7e22ce;
+  --p-surface-0: #fff;
+  --p-surface-50: #f7f4fa;
+  --p-surface-100: #ebe6f0;
+  --p-surface-200: #d7cedf;
+  --p-surface-300: #b8acc5;
+  --p-surface-400: #9586a3;
+  --p-surface-500: #756580;
+  --p-surface-600: #55485f;
+  --p-surface-700: #332a3a;
+  --p-surface-800: #1c1721;
+  --p-surface-900: #0b0a0d;
+  --p-surface-950: #000;
+  color-scheme: dark;
+  background: var(--app-dark-bg);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #faf8fc;
+  color: #211a26;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+:root.app-dark body {
+  background: var(--app-dark-bg);
+  color: var(--app-dark-text);
+}
+
+@keyframes app-route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes app-card-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+router-outlet + * {
+  animation: app-route-enter 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.product-card,
+.category-card {
+  animation: app-card-enter 420ms ease-out both;
+}
+
+.product-card:nth-child(2),
+.category-card:nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.product-card:nth-child(3),
+.category-card:nth-child(3) {
+  animation-delay: 90ms;
+}
+
+.product-card:nth-child(4),
+.category-card:nth-child(4) {
+  animation-delay: 135ms;
+}
+
+.product-card:nth-child(5),
+.category-card:nth-child(5) {
+  animation-delay: 180ms;
+}
+
+button:not(:disabled) {
+  transition: transform 150ms ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+html:not(.app-dark) .p-menu,
+html:not(.app-dark) .p-autocomplete-panel {
+  border-color: #e9e1ef;
+  background: #fff;
+  color: #211a26;
+}
+
+html:not(.app-dark) .p-menu .p-menu-item-link,
+html:not(.app-dark) .p-menu .p-menu-item-icon,
+html:not(.app-dark) .p-autocomplete-option {
+  color: #211a26;
+}
+
+html:not(.app-dark) .p-autocomplete-option:hover,
+html:not(.app-dark) .p-autocomplete-option.p-focus {
+  background: #f3e8ff;
+}
+
+html.app-dark .p-menu,
+html.app-dark .p-autocomplete-panel {
+  border-color: var(--app-dark-border);
+  background: var(--app-dark-surface);
+  color: var(--app-dark-text);
+}
+
+html.app-dark .p-menu .p-menu-item-link,
+html.app-dark .p-menu .p-menu-item-icon,
+html.app-dark .p-autocomplete-option {
+  color: var(--app-dark-text);
+}
+
+html.app-dark .p-autocomplete-option:hover,
+html.app-dark .p-autocomplete-option.p-focus {
+  background: var(--app-dark-surface-hover);
+}
+
+.inventory-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin: 0 0 14px;
+  color: #7e22ce;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.inventory-status--search {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.inventory-status::before {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px rgb(126 34 206 / 12%);
+  content: "";
+}
+
+.inventory-status--low {
+  color: #a45b0a;
+}
+
+.inventory-status--low::before {
+  box-shadow: 0 0 0 3px rgb(164 91 10 / 13%);
+}
+
+.inventory-status--sold-out {
+  color: #b42345;
+}
+
+.inventory-status--sold-out::before {
+  box-shadow: 0 0 0 3px rgb(180 35 69 / 12%);
+}
+
+html.app-dark .inventory-status {
+  color: #c084fc;
+}
+
+html.app-dark .inventory-status--low {
+  color: #fcd98a;
+}
+
+html.app-dark .inventory-status--sold-out {
+  color: #fda4af;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  router-outlet + *,
+  .product-card,
+  .category-card {
+    animation: none !important;
+  }
+}

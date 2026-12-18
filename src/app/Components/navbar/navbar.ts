@@ -8,20 +8,18 @@ import { Router, RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { AvatarModule } from 'primeng/avatar';
 import { MenuModule } from 'primeng/menu';
-import { InputTextModule } from 'primeng/inputtext';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
 import { OverlayBadgeModule } from 'primeng/overlaybadge';
 import type { MenuItem } from 'primeng/api';
 import { CategoryService } from '../../Services/category-service';
 import { categoriesInterface } from '../../Interfaces/product-interface';
-import { catchError, Observable } from 'rxjs';
+import { catchError, of } from 'rxjs';
 import { Suggestioninterface } from '../../Interfaces/suggestioninterface';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { TokenService } from '../../AuthServices/token-service';
+import { ThemeService } from '../../Services/theme-service';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
-import { RippleModule } from 'primeng/ripple';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
   selector: 'app-navbar',
   imports: [
@@ -31,14 +29,9 @@ import { RippleModule } from 'primeng/ripple';
     ButtonModule,
     AvatarModule,
     MenuModule,
-    InputTextModule,
-    IconFieldModule,
-    InputIconModule,
     OverlayBadgeModule,
     AutoCompleteModule,
-    ButtonModule,
     ToastModule,
-    RippleModule
   ],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
@@ -48,6 +41,7 @@ export class Navbar implements OnInit {
   categoryService = inject(CategoryService);
   SearchService = inject(SearchService);
   TokenService = inject(TokenService);
+  themeService = inject(ThemeService);
   private messageService = inject(MessageService);
   router = inject(Router)
   private destroyRef = inject(DestroyRef);
@@ -77,9 +71,7 @@ export class Navbar implements OnInit {
   categoriesError = false;
 
   profileItems: MenuItem[] = [
-    { label: 'My Profile', icon: 'pi pi-user', routerLink: '/profile' },
     { label: 'My Orders', icon: 'pi pi-shopping-bag', routerLink: '/order-layout' },
-    { label: 'Wishlist', icon: 'pi pi-heart', routerLink: '/wishlist' },
     { separator: true },
     { label: 'Sign out', icon: 'pi pi-sign-out', command: () => this.TokenService.logout()},
   ];
@@ -88,11 +80,13 @@ export class Navbar implements OnInit {
     this.loadCategories();
   }
 
-  private loadCategories(): void {
+  loadCategories(): void {
     this.categoriesLoading = true;
     this.categoriesError = false;
 
-    this.categoryService.getCategoriesNames().subscribe({
+    this.categoryService.getCategoriesNames().pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe({
       next: (categories: categoriesInterface[]) => {
         this.categoryItems = [
           ...categories.map((c) => ({
@@ -123,16 +117,17 @@ export class Navbar implements OnInit {
   }
 
   onSearchSubmit(): void {
-    if(!this.searchTerm){
+    const query = this.searchTerm.trim();
+    if (!query) {
       return;
     }
-    this.router.navigate(['/search-layout',this.searchTerm]);
+    this.router.navigate(['/search-layout', query]);
   }
 
-  searchTerm: string = '';
+  searchTerm = '';
   suggestions: Suggestioninterface[] = [];
 
-  search(event: AutoCompleteCompleteEvent) {
+  search(event: AutoCompleteCompleteEvent): void {
     const query = event.query.trim().toLowerCase();
     if (!query) {
       this.suggestions = [];
@@ -141,10 +136,11 @@ export class Navbar implements OnInit {
 
     this.SearchService.getSuggestionResult(query)
       .pipe(
-        catchError((err):Observable<Suggestioninterface[]> => {
-          console.error(err);
-          return of([]);
-        })
+        takeUntilDestroyed(this.destroyRef),
+        catchError((err: unknown) => {
+          console.error('Failed to load search suggestions', err);
+          return of([] as Suggestioninterface[]);
+        }),
       )
       .subscribe(res => {
         this.suggestions = res;
@@ -152,35 +148,24 @@ export class Navbar implements OnInit {
       });
   }
 
-  selectedProduct: any = null;
-  onSuggestionSelect(value: any) {
-    // navigate to product, or whatever behavior you want on select
-     this.selectedProduct = value;
-  this.searchTerm = value?.name ?? '';
+  onSuggestionSelect(value: Suggestioninterface): void {
+    this.searchTerm = value.name;
+    this.router.navigate(['/product-details', value.id]);
   }
-
-
 
   onCartClick(): void {
-    if(this.TokenService.isLoggedin()){
-    this.cartClick.emit();
-    this.router.navigate(['cart-layout'])
+    if (this.TokenService.isLoggedin()) {
+      this.cartClick.emit();
+      this.router.navigate(['/cart-layout']);
+      return;
     }
-    else{
+
     this.messageService.add({
-      severity:'info',
-      summary:'Unauthorized',
-      detail:'Please Login First',
+      severity: 'info',
+      summary: 'Sign in required',
+      detail: 'Please sign in to view your cart.',
       key: 'tl',
-      life: 1000
-    })
-    }
+      life: 1800,
+    });
   }
-
-
-
-}
-
-function of(arg0: never[]): any {
-  throw new Error('Function not implemented.');
 }

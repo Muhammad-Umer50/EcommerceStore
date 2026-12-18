@@ -1,16 +1,15 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CategoryService } from '../../Services/category-service';
-import { map, Observable, switchMap } from 'rxjs';
+import { Observable, switchMap } from 'rxjs';
 import { CategorylayoutInterface, Product } from '../../Interfaces/categorylayout-interface';
-import { ButtonModule } from 'primeng/button';
 import { DataViewModule, DataViewPageEvent } from 'primeng/dataview';
-import { TagModule } from 'primeng/tag';
 import { CommonModule } from '@angular/common';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-category-layout',
-  imports: [ButtonModule, DataViewModule, TagModule, CommonModule],
+  imports: [RouterLink, DataViewModule, CommonModule],
   templateUrl: './category-layout.html',
   styleUrl: './category-layout.css',
 })
@@ -19,19 +18,17 @@ export class CategoryLayout implements OnInit {
   private service = inject(CategoryService);
   private router = inject(Router);
 
-  imageBaseUrl = 'https://uecommercestore.runasp.net/' ;
-  products$!: Observable<Product[]>;
+  category$!: Observable<CategorylayoutInterface>;
 
   rows = 5;
   first = signal(0);
 
   ngOnInit(): void {
-    this.products$ = this.route.paramMap.pipe(
+    this.category$ = this.route.paramMap.pipe(
       switchMap(params => {
         const id = params.get('id');
         return this.service.getCategoriesById(id);
-      }),
-      map(result => result.products)
+      })
     );
 
     // Restore page from the URL query param (survives back-navigation, refresh, deep links)
@@ -52,29 +49,39 @@ export class CategoryLayout implements OnInit {
     });
   }
 
-  getSeverity(stockQuantity: number): 'success' | 'warn' | 'danger' | 'info' {
-    if (stockQuantity > 10) {
-      return 'success'; // plenty in stock
-    } else if (stockQuantity > 0) {
-      return 'warn'; // low stock
-    } else {
-      return 'danger'; // out of stock
+  getSeverity(product: Product): 'success' | 'warn' | 'danger' {
+    if (!product.isAvailable || product.stockQuantity <= 0) {
+      return 'danger';
     }
+    return product.stockQuantity <= 10 ? 'warn' : 'success';
   }
 
   getMainImage(product: Product): string {
-    const main = product.images.find(img => img.isMain);
-    return main?.url ?? product.images[0]?.url ?? 'assets/placeholder.png';
+    const imageUrl = product.images?.find(image => image.isMain && image.url)?.url
+      ?? product.images?.find(image => image.url)?.url;
+
+    if (!imageUrl) {
+      return 'product-placeholder.svg';
+    }
+
+    const apiBaseUrl = environment.apiUrl.endsWith('/')
+      ? environment.apiUrl
+      : `${environment.apiUrl}/`;
+    return new URL(imageUrl, apiBaseUrl).toString();
+  }
+
+  onImageError(event: Event): void {
+    const image = event.currentTarget;
+    if (image instanceof HTMLImageElement && !image.src.endsWith('/product-placeholder.svg')) {
+      image.src = 'product-placeholder.svg';
+    }
   }
 
   inventorystatus(product: Product): string {
-    if (product.stockQuantity > 10) {
-      return 'in stock';
-    } else if (product.stockQuantity > 0) {
-      return 'low stock';
-    } else {
-      return 'out of stock';
+    if (!product.isAvailable || product.stockQuantity <= 0) {
+      return 'sold out';
     }
+    return product.stockQuantity <= 10 ? 'low stock' : 'in stock';
   }
 
   GotoDetails(id: number): void {

@@ -1,72 +1,112 @@
-
-<div class="card">
-  <p-dataview
-    #dv
-    [value]="(products$ | async) ?? []"
-    [rows]="rows"
-    [first]="first()"
-    [paginator]="true"
-    (onPage)="onPageChange($event)"
-  >
-    <ng-template #list let-items>
-      <div class="grid grid-cols-12 gap-4 grid-nogutter">
-        <div class="col-span-12" *ngFor="let item of items; let first = first">
-          <div
-            class="flex flex-col sm:flex-row sm:items-center p-6 gap-4"
-            [ngClass]="{ 'border-t border-surface-200 dark:border-surface-700': !first }"
-          >
-            <div class="md:w-40 relative" (click)="GotoDetails(item.id)">
-              <img
-                class="block xl:block mx-auto rounded-border w-full"
-                [src]="imageBaseUrl + getMainImage(item)"
-                [alt]="item.name"
-              />
-              <p-tag
-                [value]="inventorystatus(item)"
-                [severity]="getSeverity(item.stockQuantity)"
-                class="absolute dark:bg-surface-900"
-                [style.left.px]="4"
-                [style.top.px]="4"
-              />
-            </div>
-            <div class="flex flex-col md:flex-row justify-between md:items-center flex-1 gap-6">
-              <div class="flex flex-row md:flex-col justify-between items-start gap-2">
-                <div>
-                  <span class="font-medium text-secondary text-sm">{{ item.category }}</span>
-                  <div class="text-lg font-medium text-surface-900 dark:text-surface-0 mt-2">
-                    {{ item.name }}
-                  </div>
-                </div>
-                <div class="bg-surface-100 dark:bg-surface-700 p-1" style="border-radius: 30px">
-                  <div
-                    class="bg-surface-0 dark:bg-surface-900 flex items-center gap-2 justify-center py-1 px-2"
-                    style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)"
-                  >
-                    <span class="text-surface-900 dark:text-surface-0 font-medium text-sm">
-                      {{ item.rating }}
-                    </span>
-                    <i class="pi pi-star-fill text-yellow-500"></i>
-                  </div>
-                </div>
-              </div>
-              <div class="flex flex-col md:items-end gap-8">
-                <span class="text-xl font-semibold text-surface-900 dark:text-surface-0">
-                  {{ '$' + item.price }}
-                </span>
-                <div class="flex flex-row-reverse md:flex-row gap-2">
-                  <p-button icon="pi pi-heart" [outlined]="true" />
-                  <p-button
-                    icon="pi pi-shopping-cart"
-                    class="flex-auto md:flex-initial whitespace-nowrap"
-                    label="Buy Now"
-                    (onClick)="GotoDetails(item.id)"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+@if (category$ | async; as category) {
+  <main class="category-page">
+    <header class="category-hero">
+      <div class="category-hero__copy">
+        <p class="category-eyebrow"><i class="pi pi-compass" aria-hidden="true"></i> Curated collection</p>
+        <h1>{{ category.name }}</h1>
+        <p>Explore hand-picked finds from this collection and discover something you'll love.</p>
       </div>
-    </ng-template>
-  </p-dataview>
-</div>
+      <div class="category-hero__art" aria-hidden="true">
+        <span class="category-hero__ring"></span>
+        <i class="pi pi-tag"></i>
+        <span class="category-hero__spark category-hero__spark--one"></span>
+        <span class="category-hero__spark category-hero__spark--two"></span>
+      </div>
+    </header>
+
+    <section class="category-content" aria-labelledby="category-products-title">
+      <div class="category-heading">
+        <div>
+          <p class="category-eyebrow">Explore the range</p>
+          <h2 id="category-products-title">Popular in {{ category.name }}</h2>
+        </div>
+        <span class="category-heading__count">
+          {{ category.products.length }} {{ category.products.length === 1 ? 'item' : 'items' }}
+        </span>
+      </div>
+
+      @if (category.products.length === 0) {
+        <div class="category-empty">
+          <span class="category-empty__icon"><i class="pi pi-inbox" aria-hidden="true"></i></span>
+          <h3>No products here yet</h3>
+          <p>We’re adding new finds all the time. Check back soon.</p>
+        </div>
+      } @else {
+        <p-dataview
+          [value]="category.products"
+          [rows]="rows"
+          [first]="first()"
+          [paginator]="true"
+          (onPage)="onPageChange($event)"
+        >
+          <ng-template #list let-items>
+            <div class="category-grid">
+              @for (product of items; track product.id) {
+                <article class="category-card" [class.category-card--unavailable]="getSeverity(product) === 'danger'">
+                  <a
+                    class="category-card__image-link"
+                    [routerLink]="['/product-details', product.id]"
+                    [attr.aria-label]="'View ' + product.name"
+                  >
+                    <div class="category-card__image-wrap">
+                      <img
+                        class="category-card__image"
+                        [src]="getMainImage(product)"
+                        [alt]="product.name"
+                        loading="lazy"
+                        decoding="async"
+                        (error)="onImageError($event)"
+                      />
+                    </div>
+                  </a>
+
+                  <div class="category-card__body">
+                    <div class="category-card__meta">
+                      <span class="category-card__label">{{ category.name }}</span>
+                      <span class="category-card__rating" [attr.aria-label]="product.rating + ' out of 5 stars'">
+                        <i class="pi pi-star-fill" aria-hidden="true"></i>
+                        {{ product.rating | number: '1.1-1' }}
+                      </span>
+                    </div>
+                    <h3 class="category-card__title">{{ product.name }}</h3>
+                    <p class="category-card__description">{{ product.description }}</p>
+                    <p
+                      class="inventory-status"
+                      [class.inventory-status--low]="getSeverity(product) === 'warn'"
+                      [class.inventory-status--sold-out]="getSeverity(product) === 'danger'"
+                    >
+                      {{ inventorystatus(product) }}
+                    </p>
+                    <div class="category-card__footer">
+                      <span class="category-card__price">{{ product.price | currency: 'PKR':'Rs. ':'1.0-0' }}</span>
+                      <a
+                        class="category-card__action"
+                        [routerLink]="['/product-details', product.id]"
+                        [attr.aria-label]="'View details for ' + product.name"
+                      >
+                        View details <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              }
+            </div>
+          </ng-template>
+        </p-dataview>
+      }
+    </section>
+  </main>
+} @else {
+  <main class="category-page category-page--loading" aria-label="Loading category">
+    <div class="category-hero-skeleton"></div>
+    <div class="category-skeleton-grid">
+      @for (item of [1, 2, 3, 4, 5]; track item) {
+        <div class="category-skeleton-card">
+          <div class="category-skeleton-card__image"></div>
+          <div class="category-skeleton-card__line"></div>
+          <div class="category-skeleton-card__line category-skeleton-card__line--short"></div>
+        </div>
+      }
+    </div>
+  </main>
+}

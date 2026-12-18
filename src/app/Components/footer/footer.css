@@ -1,10 +1,99 @@
 :host {
   display: block;
+  --footer-bg: #ffffff;
+  --footer-heading: #211a26;
+  --footer-text: #51465a;
+  --footer-muted: #776c80;
+  --footer-border: #e9e1ef;
+  --footer-control-bg: #faf8fc;
+  --footer-control-border: #e5d9ef;
+  --footer-control-text: #34283d;
+}
+
+:host-context(.app-dark) {
+  --footer-bg: #000;
+  --footer-heading: #f8f5fb;
+  --footer-text: #e9e2ef;
+  --footer-muted: #c4b5d3;
+  --footer-border: rgb(192 132 252 / 18%);
+  --footer-control-bg: #0b0a0d;
+  --footer-control-border: #332440;
+  --footer-control-text: #f8f5fb;
+}
+
+.site-footer {
+  border-color: var(--footer-border);
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.site-footer .text-white {
+  color: var(--footer-heading);
+}
+
+.site-footer .text-gray-300,
+.site-footer .text-gray-400 {
+  color: var(--footer-text);
+}
+
+.site-footer .text-gray-500 {
+  color: var(--footer-muted);
+}
+
+.site-footer__newsletter {
+  border-color: var(--footer-border);
+}
+
+.site-footer__input {
+  border-color: var(--footer-control-border);
+  background-color: var(--footer-control-bg);
+  color: var(--footer-control-text);
+}
+
+.site-footer__input::placeholder {
+  color: var(--footer-muted);
+  opacity: 1;
+}
+
+.site-footer__social-link {
+  border-color: var(--footer-control-border);
+  color: var(--footer-muted);
+}
+
+.site-footer__social-link:hover {
+  border-color: #a855f7;
+  color: #7e22ce;
+}
+
+:host-context(.app-dark) .site-footer__social-link:hover {
+  border-color: #c084fc;
+  color: #c084fc;
+}
+
+:host ::ng-deep .site-footer__divider {
+  border-color: var(--footer-border);
+}
+
+:host ::ng-deep .site-footer__currency {
+  border-color: var(--footer-control-border);
+  background: var(--footer-control-bg);
+  color: var(--footer-control-text);
+}
+
+:host ::ng-deep .site-footer__currency .p-select-label,
+:host ::ng-deep .site-footer__currency .p-select-dropdown {
+  color: var(--footer-control-text);
 }
 
 ::ng-deep {
   .p-select {
     border-radius: 0.5rem;
+  }
+
+  :host-context(.app-dark) ::ng-deep .p-inputtext:focus {
+    box-shadow: 0 0 0 1px rgb(168 85 247 / 50%);
+    border-color: rgb(168 85 247 / 50%);
   }
 
   .p-select .p-select-label {
@@ -13,7 +102,7 @@
   }
 
   .p-inputtext:focus {
-    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.5);
-    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 0 0 1px rgb(168 85 247 / 50%);
+    border-color: rgb(168 85 247 / 50%);
   }
 }

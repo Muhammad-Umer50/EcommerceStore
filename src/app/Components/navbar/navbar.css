@@ -1,16 +1,15 @@
 :host {
-    --nav-bg: #000000;
-    --nav-border: #418466;
-    --nav-ink: #3f614f;
-    --nav-ink-muted: #6b7570;
-    --nav-primary: #01cf8e;
-    --nav-primary-dark: #0e6e4e;
-    --nav-accent: #ff6b4a;
-    --nav-surface: #f4f1e9;
-    --nav-radius: 10px;
-    --nav-height: 72px;
-    display: block;
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --nav-bg: #100818;
+  --nav-border: rgba(216, 180, 254, 0.16);
+  --nav-ink: #f8f5fb;
+  --nav-ink-muted: #c4b5d3;
+  --nav-primary: #c084fc;
+  --nav-primary-dark: #9333ea;
+  --nav-accent: #ff765e;
+  --nav-surface: rgba(255, 255, 255, 0.08);
+  --nav-radius: 12px;
+  display: block;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .navbar {
@@ -18,120 +17,113 @@
   top: 0;
   z-index: 40;
   width: 100%;
-  background: var(--nav-bg);
+  background: linear-gradient(110deg, #100818 0%, #1a1025 55%, #100818 100%);
   border-bottom: 1px solid var(--nav-border);
+  box-shadow: 0 8px 28px rgba(14, 5, 20, 0.2);
 }
 
 .navbar__inner {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(220px, 1fr) auto;
   align-items: center;
-  gap: 24px;
-  height: var(--nav-height);
-  max-width: 1400px;
+  gap: clamp(16px, 2.5vw, 36px);
+  min-height: 76px;
+  max-width: 1480px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 10px clamp(18px, 3vw, 36px);
 }
 
-/* ---------- Left: brand + nav ---------- */
-.navbar__left {
+.navbar__left,
+.navbar__brand,
+.navbar__nav,
+.navbar__right {
   display: flex;
   align-items: center;
-  gap: 32px;
+}
+
+.navbar__left {
+  gap: clamp(16px, 2vw, 28px);
   min-width: 0;
 }
 
 .navbar__brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
+  gap: 11px;
   color: var(--nav-ink);
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .navbar__brand-mark {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: var(--nav-primary);
-  color: #fff;
-  font-family: 'Sora', 'Inter', sans-serif;
-  font-weight: 700;
-  font-size: 16px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #d8b4fe, #9333ea);
+  box-shadow: 0 5px 16px rgba(168, 85, 247, 0.25);
+  color: #1c1028;
+  font-size: 18px;
+  font-weight: 800;
 }
 
 .navbar__brand-name {
-  font-family: 'Sora', 'Inter', sans-serif;
-  font-weight: 700;
   font-size: 19px;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
+  font-weight: 750;
+  letter-spacing: -0.035em;
 }
 
 .navbar__nav {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 
 .navbar__link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 14px;
-  border: none;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 11px;
   background: transparent;
-  border-radius: var(--nav-radius);
   color: var(--nav-ink-muted);
-  font-size: 14.5px;
+  font: inherit;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
 
-.navbar__link:hover {
-  background: rgb(34, 198, 135);
+.navbar__link:hover:not(:disabled),
+.navbar__link:focus-visible {
+  border-color: var(--nav-border);
+  background: var(--nav-surface);
   color: var(--nav-ink);
 }
 
-.navbar__link--active {
-  color: var(--nav-primary);
-}
-
-.navbar__link i:first-child {
-  font-size: 15px;
+.navbar__link:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .navbar__link:disabled {
-  cursor: default;
-  opacity: 0.6;
+  cursor: wait;
+  opacity: 0.75;
 }
 
-.navbar__link:disabled:hover {
-  background: transparent;
+.navbar__link--menu > .pi:first-child {
+  color: var(--nav-primary);
 }
 
 .navbar__caret {
+  margin-left: 1px;
+  color: var(--nav-ink-muted);
   font-size: 11px;
-  margin-left: -1px;
-  opacity: 0.7;
 }
 
-/* ---------- Center: search ---------- */
 .navbar__center {
   display: flex;
   justify-content: center;
-  min-width: 0;
-  width: 100%;
-}
-
-.navbar__search-container {
-  display: flex;
-  justify-content: center;
-  width: 100%;
   min-width: 0;
 }
 
@@ -139,126 +131,283 @@
   display: flex;
   align-items: stretch;
   width: 100%;
-  max-width: 560px;
+  max-width: 620px;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid rgba(233, 213, 255, 0.13);
+  border-radius: 15px;
+  background: rgba(12, 6, 18, 0.42);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
 
-/* p-autocomplete root wrapper — styleClass="navbar__search-field" lands here */
+.navbar__search:focus-within {
+  border-color: rgba(192, 132, 252, 0.75);
+  background: rgba(12, 6, 18, 0.64);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.14);
+}
+
 :host ::ng-deep .navbar__search-field {
+  display: flex;
   flex: 1;
   min-width: 0;
-  display: flex;
 }
 
-:host ::ng-deep .navbar__search-field .p-autocomplete-input-multiple,
 :host ::ng-deep .navbar__search-field .p-autocomplete-input,
-:host ::ng-deep .navbar__search-field.p-autocomplete .p-inputtext,
+:host ::ng-deep .navbar__search-field .p-inputtext,
 :host ::ng-deep .navbar__search-field input {
   width: 100%;
+  min-width: 0;
   height: 42px;
-  border-radius: var(--nav-radius) 0 0 var(--nav-radius);
-  border: 1px solid var(--nav-border);
-  border-right: none;
-  background: #141816;
-  color: var(--nav-surface);
-  font-size: 14px;
   padding: 0 14px;
+  border: 0;
+  border-radius: 11px;
+  outline: 0;
+  background: transparent;
   box-shadow: none;
+  color: var(--nav-ink);
+  font-size: 14px;
 }
 
 :host ::ng-deep .navbar__search-field input::placeholder {
-  color: var(--nav-ink-muted);
+  color: #b7a5c7;
+  opacity: 1;
 }
 
 :host ::ng-deep .navbar__search-field .p-autocomplete-input:focus,
 :host ::ng-deep .navbar__search-field .p-inputtext:focus,
 :host ::ng-deep .navbar__search-field input:focus {
+  border: 0;
+  outline: 0;
+  background: transparent;
   box-shadow: none;
-  outline: none;
-  border-color: var(--nav-primary);
-  background: #14241c;
 }
 
 :host ::ng-deep .navbar__search-btn {
-  height: 42px;
-  border-radius: 0 var(--nav-radius) var(--nav-radius) 0;
+  align-self: center;
+  min-height: 42px;
+  margin-left: 4px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 11px;
   background: var(--nav-primary);
-  border-color: var(--nav-primary);
-  padding: 0 18px;
-  font-weight: 600;
-  font-size: 14px;
+  color: #1c1028;
+  font-size: 13px;
+  font-weight: 750;
+  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
 :host ::ng-deep .navbar__search-btn:hover {
-  background: var(--nav-primary-dark);
-  border-color: var(--nav-primary-dark);
+  background: #d8b4fe;
+  box-shadow: 0 5px 14px rgba(168, 85, 247, 0.22);
 }
 
-/* ---------- Right: cart + profile ---------- */
+:host ::ng-deep .navbar__search-btn:active {
+  transform: translateY(1px);
+}
+
 .navbar__right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   justify-self: end;
+  gap: 10px;
 }
 
 .navbar__icon-btn {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border: none;
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 13px;
   background: transparent;
+  color: var(--nav-ink);
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
-.navbar__icon-btn:hover {
+.navbar__icon-btn:hover,
+.navbar__icon-btn:focus-visible {
+  border-color: var(--nav-border);
   background: var(--nav-surface);
 }
 
+.navbar__icon-btn:active {
+  transform: translateY(1px);
+}
+
 .navbar__cart-icon {
-  font-size: 19px;
   color: var(--nav-ink);
+  font-size: 19px;
 }
 
 :host ::ng-deep .navbar__icon-btn .p-overlaybadge .p-badge {
-  background: var(--nav-accent);
   border: 2px solid var(--nav-bg);
+  background: var(--nav-accent);
+  color: #fff;
 }
 
 .navbar__profile {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 8px 4px 4px;
-  border: none;
-  background: transparent;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 10px 4px 5px;
+  border: 1px solid transparent;
   border-radius: 999px;
+  background: transparent;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
-.navbar__profile:hover {
+.navbar__profile:hover,
+.navbar__profile:focus-visible {
+  border-color: var(--nav-border);
   background: var(--nav-surface);
 }
 
 :host ::ng-deep .navbar__avatar-fallback {
   background: var(--nav-primary) !important;
-  color: #fff !important;
-  font-weight: 600;
+  color: #1c1028 !important;
+  font-weight: 750;
 }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 960px) {
+:host ::ng-deep .navbar__login {
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  border-radius: 12px;
+  background: rgba(168, 85, 247, 0.1);
+  color: #e9d5ff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+:host ::ng-deep .navbar__login:hover {
+  border-color: var(--nav-primary);
+  background: rgba(168, 85, 247, 0.18);
+  color: #fff;
+}
+
+:host ::ng-deep .p-autocomplete-panel {
+  overflow: hidden;
+  max-height: 380px;
+  margin-top: 8px;
+  border: 1px solid rgba(216, 180, 254, 0.18);
+  border-radius: 14px;
+  background: #0b0a0d;
+  box-shadow: 0 18px 42px rgba(5, 2, 8, 0.35);
+}
+
+:host ::ng-deep .p-autocomplete-list {
+  margin: 0;
+  padding: 7px;
+  list-style: none;
+}
+
+:host ::ng-deep .p-autocomplete-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+:host ::ng-deep .p-autocomplete-option:hover,
+:host ::ng-deep .p-autocomplete-option.p-autocomplete-option-selected,
+:host ::ng-deep .p-autocomplete-option.p-focus {
+  background: rgba(168, 85, 247, 0.16);
+}
+
+:host ::ng-deep .p-autocomplete-empty-message {
+  padding: 14px 12px;
+  color: var(--nav-ink-muted);
+  font-size: 13px;
+}
+
+.suggestion-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.suggestion-name {
+  overflow: hidden;
+  color: var(--nav-ink);
+  font-size: 14px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.suggestion-description {
+  overflow: hidden;
+  color: var(--nav-ink-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.suggestion-price {
+  flex-shrink: 0;
+  color: var(--nav-primary);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+:host ::ng-deep .p-menu {
+  overflow: hidden;
+  border: 1px solid rgba(233, 213, 255, 0.14);
+  border-radius: 14px;
+  background: #100b16;
+  box-shadow: 0 18px 42px rgba(5, 2, 8, 0.35);
+}
+
+:host ::ng-deep .p-menu .p-menu-item-content:hover {
+  background: rgba(168, 85, 247, 0.12);
+}
+
+:host ::ng-deep .p-menu .p-menu-item-link,
+:host ::ng-deep .p-menu .p-menu-item-icon {
+  color: var(--nav-ink);
+}
+
+:host ::ng-deep .p-menu .p-menu-item-link:focus-visible {
+  outline: 2px solid var(--nav-primary);
+  outline-offset: -2px;
+}
+
+.navbar button:focus-visible,
+.navbar a:focus-visible {
+  outline: 2px solid var(--nav-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1050px) {
   .navbar__inner {
-    grid-template-columns: auto auto;
+    grid-template-columns: auto minmax(180px, 1fr) auto;
+    gap: 14px;
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .navbar__left {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 800px) {
+  .navbar__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      'left right'
-      'center center';
-    height: auto;
-    padding: 12px 16px;
+      "left right"
+      "search search";
     row-gap: 10px;
+    padding-top: 11px;
+    padding-bottom: 12px;
   }
 
   .navbar__left {
@@ -270,100 +419,223 @@
   }
 
   .navbar__center {
-    grid-area: center;
+    grid-area: search;
   }
 
-  .navbar__link span:not(.navbar__caret) {
-    display: none;
-  }
-
-  .navbar__link {
-    padding: 9px 10px;
+  .navbar__search {
+    max-width: none;
   }
 }
 
-@media (max-width: 560px) {
-  .navbar__brand-name {
+@media (max-width: 480px) {
+  .navbar__inner {
+    gap: 9px 10px;
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .navbar__brand-name,
+  .navbar__link > span {
     display: none;
+  }
+
+  .navbar__left {
+    gap: 8px;
+  }
+
+  .navbar__brand {
+    gap: 8px;
+  }
+
+  .navbar__brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    font-size: 16px;
+  }
+
+  .navbar__brand-name {
+    font-size: 17px;
+  }
+
+  .navbar__link {
+    min-height: 40px;
+    gap: 7px;
+    padding: 0 9px;
+    font-size: 13px;
+  }
+
+  .navbar__right {
+    gap: 4px;
+  }
+
+  .navbar__icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  :host ::ng-deep .navbar__login {
+    min-height: 40px;
+    padding: 0 10px;
+  }
+
+  :host ::ng-deep .navbar__login .p-button-label {
+    display: none;
+  }
+
+  :host ::ng-deep .navbar__search-btn {
+    min-width: 42px;
+    padding: 0 12px;
   }
 
   :host ::ng-deep .navbar__search-btn .p-button-label {
     display: none;
   }
+}
 
-  :host ::ng-deep .navbar__search-btn {
-    padding: 0 14px;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-/* ---------- Search: autocomplete dropdown panel ---------- */
-:host ::ng-deep .p-autocomplete-panel {
-  margin-top: 6px;
-  border-radius: var(--nav-radius);
-  border: 1px solid var(--nav-border);
-  background: #0b0f0d;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-  overflow: hidden;
-  max-height: 380px;
+.navbar:not(.navbar--dark) {
+  --nav-border: #e9e1ef;
+  --nav-ink: #211a26;
+  --nav-ink-muted: #6f627a;
+  --nav-primary: #7e22ce;
+  --nav-primary-dark: #6b21a8;
+  --nav-surface: #f6effb;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 7px 24px rgba(45, 30, 55, 0.07);
+  color: var(--nav-ink);
 }
 
-:host ::ng-deep .p-autocomplete-list {
-  padding: 6px;
-  margin: 0;
-  list-style: none;
+.navbar:not(.navbar--dark) .navbar__brand-mark {
+  border-color: #e0c3f5;
+  background: linear-gradient(145deg, #f3e8ff, #d8b4fe);
+  color: #581c87;
 }
 
-:host ::ng-deep .p-autocomplete-option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.12s ease;
+.navbar:not(.navbar--dark) .navbar__search {
+  border-color: #e9e1ef;
+  background: #faf8fc;
+  box-shadow: inset 0 1px 2px rgba(45, 30, 55, 0.04);
 }
 
-:host ::ng-deep .p-autocomplete-option:hover,
-:host ::ng-deep .p-autocomplete-option.p-autocomplete-option-selected,
-:host ::ng-deep .p-autocomplete-option.p-focus {
-  background: rgba(1, 207, 142, 0.12);
+.navbar:not(.navbar--dark) .navbar__search:focus-within {
+  border-color: #c084fc;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.12);
 }
 
-:host ::ng-deep .p-autocomplete-empty-message {
-  padding: 14px 12px;
-  color: var(--nav-ink-muted);
-  font-size: 13.5px;
+:host ::ng-deep .navbar:not(.navbar--dark) .navbar__search-field .p-autocomplete-input,
+:host ::ng-deep .navbar:not(.navbar--dark) .navbar__search-field .p-inputtext,
+:host ::ng-deep .navbar:not(.navbar--dark) .navbar__search-field input {
+  color: #211a26;
 }
 
-/* ---------- Search: suggestion item template ---------- */
-.suggestion-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+:host ::ng-deep .navbar:not(.navbar--dark) .navbar__search-field input::placeholder {
+  color: #80748a;
 }
 
-.suggestion-name {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--nav-surface);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.navbar:not(.navbar--dark) .navbar__icon-btn:hover,
+.navbar:not(.navbar--dark) .navbar__icon-btn:focus-visible,
+.navbar:not(.navbar--dark) .navbar__profile:hover,
+.navbar:not(.navbar--dark) .navbar__profile:focus-visible {
+  background: #f6effb;
 }
 
-.suggestion-description {
-  font-size: 12px;
-  color: var(--nav-ink-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+:host ::ng-deep .navbar:not(.navbar--dark) .navbar__icon-btn .p-overlaybadge .p-badge {
+  border-color: #fff;
 }
 
-.suggestion-price {
-  flex-shrink: 0;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--nav-primary);
+:host ::ng-deep .navbar:not(.navbar--dark) .navbar__avatar-fallback {
+  color: #581c87 !important;
+}
+
+:host ::ng-deep .navbar:not(.navbar--dark) .navbar__login {
+  border-color: #e0c3f5;
+  background: #f7effc;
+  color: #6b21a8;
+}
+
+:host ::ng-deep .navbar:not(.navbar--dark) .navbar__login:hover {
+  border-color: #c084fc;
+  background: #f3e8ff;
+  color: #581c87;
+}
+
+.navbar:not(.navbar--dark) .navbar__theme-toggle {
+  color: #8b6718;
+}
+
+.navbar--dark .navbar__theme-toggle {
+  color: #f2d783;
+}
+
+.navbar--dark {
+  --nav-bg: #000;
+  --nav-border: rgb(192 132 252 / 18%);
+  --nav-ink: #f8f5fb;
+  --nav-ink-muted: #c4b5d3;
+  --nav-primary: #c084fc;
+  --nav-primary-dark: #9333ea;
+  --nav-surface: rgb(192 132 252 / 10%);
+  background: linear-gradient(110deg, #000 0%, #100b16 55%, #000 100%);
+}
+
+.navbar--dark .navbar__brand-mark {
+  border-color: rgb(216 180 254 / 45%);
+  background: linear-gradient(145deg, #d8b4fe, #9333ea);
+  box-shadow: 0 5px 16px rgb(168 85 247 / 25%);
+  color: #160b20;
+}
+
+.navbar--dark .navbar__search:focus-within {
+  border-color: rgb(192 132 252 / 75%);
+  box-shadow: 0 0 0 3px rgb(168 85 247 / 14%);
+}
+
+:host ::ng-deep .navbar--dark .navbar__search-btn {
+  color: #1c1028;
+}
+
+:host ::ng-deep .navbar--dark .navbar__search-btn:hover {
+  background: #d8b4fe;
+  box-shadow: 0 5px 14px rgb(168 85 247 / 22%);
+}
+
+:host ::ng-deep .navbar--dark .navbar__avatar-fallback {
+  color: #1c1028 !important;
+}
+
+:host ::ng-deep .navbar--dark .navbar__login {
+  border-color: rgb(192 132 252 / 45%);
+  background: rgb(168 85 247 / 12%);
+  color: #e9d5ff;
+}
+
+:host ::ng-deep .navbar--dark .navbar__login:hover {
+  border-color: var(--nav-primary);
+  background: rgb(168 85 247 / 22%);
+  color: #fff;
+}
+
+:host ::ng-deep .navbar--dark .p-autocomplete-panel {
+  border-color: var(--nav-border);
+  background: #0b0a0d;
+}
+
+:host ::ng-deep .navbar--dark .p-autocomplete-option:hover,
+:host ::ng-deep .navbar--dark .p-autocomplete-option.p-autocomplete-option-selected,
+:host ::ng-deep .navbar--dark .p-autocomplete-option.p-focus {
+  background: rgb(168 85 247 / 16%);
+}
+
+:host ::ng-deep .navbar--dark .navbar__search-field input::placeholder {
+  color: #b7a5c7;
 }

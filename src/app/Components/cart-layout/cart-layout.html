@@ -1,144 +1,245 @@
-@if (loading()) {
-   <p-progressbar mode="indeterminate" [style]="{ height: '6px' }" />
-}
-@else{
-<div class="mx-auto max-w-5xl px-4 py-8">
-  <h1 class="mb-6 text-2xl font-semibold ">
-    My Shopping Cart
-    <span class="ml-2 text-base font-normal text-surface-500">({{ itemCount() }} items)</span>
-  </h1>
-
-  @if (cartItems().length === 0) {
-    <div class="rounded-xl border border-surface-200 bg-surface-0 p-12 text-center">
-      <p class="text-lg font-medium text-surface-700">Your cart is empty</p>
-      <p class="mt-1 text-sm text-surface-500">Items you add will show up here.</p>
-    </div>
+<main class="cart-page">
+  @if (loading()) {
+    <section class="cart-state cart-state--loading" role="status" aria-live="polite">
+      <span class="cart-loading__spinner" aria-hidden="true"></span>
+      <p>Loading your cart…</p>
+      <div class="cart-loading__skeleton" aria-hidden="true"></div>
+    </section>
+  } @else if (loadError()) {
+    <section class="cart-state cart-state--error" role="alert">
+      <span class="cart-state__icon"><i class="pi pi-exclamation-circle" aria-hidden="true"></i></span>
+      <h1>We couldn’t load your cart</h1>
+      <p>Please check your connection and try again.</p>
+      <button class="cart-button cart-button--secondary" type="button" (click)="loadCart()">
+        <i class="pi pi-refresh" aria-hidden="true"></i>
+        Try again
+      </button>
+    </section>
   } @else {
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
-      <!-- Left column: items + billing + shipping -->
-      <div class="space-y-6 lg:col-span-2">
-<p-card header="Shopping Cart">
-  <div class="divide-y divide-surface-200">
-    @for (item of cartItems(); track item.id) {
-      <div class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-4">
-
-        <!-- Image + info (own row on mobile) -->
-        <div class="flex items-center gap-4 min-w-0 flex-1">
-          <img
-            [src]="getMainImage(item)"
-            [alt]="item.cartProductDto.name"
-            class="h-16 w-16 shrink-0 rounded-lg object-cover" />
-
-          <div class="min-w-0 flex-1">
-            <p class="font-medium wrap-break-word">{{ item.cartProductDto.name }}</p>
-            @if (item.cartProductDto.variant) {
-              <p class="text-sm text-surface-500">{{ item.cartProductDto.variant }}</p>
-            }
-            <p class="mt-1 text-sm font-medium text-surface-700">
-              {{ item.cartProductDto.price | currency }}
-            </p>
-          </div>
+    <div class="cart-container">
+      <header class="cart-header">
+        <span class="cart-header__icon" aria-hidden="true">
+          <i class="pi pi-shopping-bag"></i>
+        </span>
+        <div class="cart-header__copy">
+          <p class="cart-eyebrow">YOUR BAG</p>
+          <h1>Shopping cart</h1>
+          <p>Review your items and choose where we’ll deliver them.</p>
         </div>
+        <span class="cart-header__count">
+          {{ itemCount() }} {{ itemCount() === 1 ? 'item' : 'items' }}
+        </span>
+      </header>
 
-        <!-- Controls (own row on mobile, inline on desktop) -->
-        <div class="flex items-center justify-between gap-2 sm:justify-end sm:gap-4 sm:shrink-0">
-          <p-inputNumber
-            [ngModel]="item.quantity"
-            (ngModelChange)="updateQuantity(item, $event)"
-            [showButtons]="true"
-            buttonLayout="horizontal"
-            [min]="1"
-            [max]="item.cartProductDto.stockQuantity ?? 99"
-            inputStyleClass="w-10 text-center"
-            styleClass="w-24 flex-shrink-0" />
+      @if (cartItems().length === 0) {
+        <section class="cart-state cart-state--empty">
+          <span class="cart-state__icon"><i class="pi pi-shopping-cart" aria-hidden="true"></i></span>
+          <h2>Your cart is waiting</h2>
+          <p>When you find something you love, it’ll be right here.</p>
+          <a class="cart-button" routerLink="/">
+            Continue shopping
+            <i class="pi pi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </section>
+      } @else {
+        <div class="cart-content">
+          <div class="cart-main">
+            <section class="cart-panel" aria-labelledby="cart-items-title">
+              <header class="cart-panel__header">
+                <div>
+                  <p class="cart-eyebrow">IN YOUR CART</p>
+                  <h2 id="cart-items-title">Your items</h2>
+                </div>
+                <span class="cart-panel__meta">{{ itemCount() }} total</span>
+              </header>
 
-          <button
-            pButton
-            type="button"
-            icon="pi pi-trash"
-            severity="secondary"
-            [text]="true"
-            (click)="removeItem(item)"></button>
+              @if (actionError()) {
+                <p class="cart-action-error" role="alert">
+                  {{ actionError() }}
+                  <button type="button" (click)="loadCart()">Refresh cart</button>
+                </p>
+              }
+
+              <div class="cart-lines">
+                @for (item of cartItems(); track item.id) {
+                  <article class="cart-line">
+                    <a
+                      class="cart-line__image-link"
+                      [routerLink]="['/product-details', item.productId]"
+                      [attr.aria-label]="'View ' + item.cartProductDto.name"
+                    >
+                      <img
+                        class="cart-line__image"
+                        [src]="getMainImage(item)"
+                        [alt]="item.cartProductDto.name"
+                        loading="lazy"
+                        decoding="async"
+                        (error)="onImageError($event)"
+                      />
+                    </a>
+
+                    <div class="cart-line__details">
+                      <a
+                        class="cart-line__name"
+                        [routerLink]="['/product-details', item.productId]"
+                      >
+                        {{ item.cartProductDto.name }}
+                      </a>
+                      @if (item.cartProductDto.variant) {
+                        <p class="cart-line__variant">{{ item.cartProductDto.variant }}</p>
+                      }
+                      <p class="cart-line__unit-price">
+                        {{ item.cartProductDto.price | currency }} <span>each</span>
+                      </p>
+                    </div>
+
+                    <div class="cart-line__actions">
+                      <p-inputNumber
+                        [ngModel]="item.quantity"
+                        (ngModelChange)="updateQuantity(item, $event)"
+                        [ngModelOptions]="{ standalone: true }"
+                        [showButtons]="true"
+                        buttonLayout="horizontal"
+                        [min]="1"
+                        [max]="item.cartProductDto.stockQuantity ?? 99"
+                        inputStyleClass="cart-quantity__input"
+                        styleClass="cart-quantity"
+                        [inputId]="'quantity-' + item.id"
+                      />
+                      <button
+                        class="cart-remove"
+                        type="button"
+                        [attr.aria-label]="'Remove ' + item.cartProductDto.name + ' from cart'"
+                        (click)="removeItem(item)"
+                      >
+                        <i class="pi pi-trash" aria-hidden="true"></i>
+                        <span>Remove</span>
+                      </button>
+                    </div>
+
+                    <p class="cart-line__total">
+                      {{ item.cartProductDto.price * item.quantity | currency }}
+                    </p>
+                  </article>
+                }
+              </div>
+            </section>
+
+            <section class="cart-panel cart-shipping" aria-labelledby="shipping-title">
+              <header class="cart-panel__header">
+                <div>
+                  <p class="cart-eyebrow">DELIVERY</p>
+                  <h2 id="shipping-title">Shipping details</h2>
+                </div>
+                <i class="pi pi-map-marker cart-panel__icon" aria-hidden="true"></i>
+              </header>
+
+              <form [formGroup]="shippingForm" class="cart-form">
+                <div class="cart-form__field cart-form__field--wide">
+                  <label for="address">Street address</label>
+                  <input pInputText id="address" formControlName="address" placeholder="House number and street" />
+                  @if (shippingForm.controls['address'].touched && shippingForm.controls['address'].invalid) {
+                    <small>Please enter your street address.</small>
+                  }
+                </div>
+
+                <div class="cart-form__field">
+                  <label for="city">City</label>
+                  <input pInputText id="city" formControlName="city" placeholder="Your city" />
+                  @if (shippingForm.controls['city'].touched && shippingForm.controls['city'].invalid) {
+                    <small>Please enter your city.</small>
+                  }
+                </div>
+
+                <div class="cart-form__field">
+                  <span class="cart-form__label" id="country-label">Country</span>
+                  <p-select
+                    inputId="country"
+                    ariaLabelledBy="country-label"
+                    appendTo="body"
+                    formControlName="country"
+                    [options]="countries"
+                    optionLabel="label"
+                    optionValue="value"
+                    placeholder="Select country"
+                    styleClass="cart-select"
+                  />
+                </div>
+
+                <div class="cart-form__field cart-form__field--wide">
+                  <span class="cart-form__label" id="shipping-method-label">Shipping method</span>
+                  <p-select
+                    inputId="shippingMethod"
+                    ariaLabelledBy="shipping-method-label"
+                    appendTo="body"
+                    [options]="shippingMethods"
+                    optionLabel="label"
+                    [ngModel]="selectedShipping().value"
+                    (ngModelChange)="selectShipping($event)"
+                    [ngModelOptions]="{ standalone: true }"
+                    optionValue="value"
+                    styleClass="cart-select"
+                  />
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <aside class="cart-summary" aria-labelledby="summary-title">
+            <section class="cart-panel cart-summary__panel">
+              <p class="cart-eyebrow">THE TOTAL</p>
+              <h2 id="summary-title">Order summary</h2>
+
+              <div class="cart-summary__rows">
+                <div>
+                  <span>Subtotal</span>
+                  <span>{{ subtotal() | currency }}</span>
+                </div>
+                <div>
+                  <span>Shipping</span>
+                  <span>{{ shippingCost() === 0 ? 'Free' : (shippingCost() | currency) }}</span>
+                </div>
+              </div>
+
+              <div class="cart-summary__shipping">
+                <i class="pi pi-truck" aria-hidden="true"></i>
+                <span>{{ selectedShipping().label }}</span>
+              </div>
+
+              <div class="cart-summary__total">
+                <span>Total</span>
+                <strong>{{ total() | currency }}</strong>
+              </div>
+
+              @if (checkoutError()) {
+                <p class="cart-summary__error" role="alert">
+                  We couldn’t place your order. Please try again.
+                </p>
+              }
+
+              <button
+                class="cart-button cart-button--checkout"
+                type="button"
+                [disabled]="placingOrder()"
+                (click)="placeOrder()"
+              >
+                @if (placingOrder()) {
+                  <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+                  Placing order…
+                } @else {
+                  Place order
+                  <i class="pi pi-arrow-right" aria-hidden="true"></i>
+                }
+              </button>
+
+              <p class="cart-summary__secure">
+                <i class="pi pi-shield" aria-hidden="true"></i>
+                Secure checkout
+              </p>
+            </section>
+          </aside>
         </div>
-      </div>
-    }
-  </div>
-</p-card>
-        <!-- Billing details
-        <p-card header="Billing details">
-
-        </p-card> -->
-
-        <!-- Shipping location (simplified) -->
-        <p-card header="Shipping location">
-          <form [formGroup]="shippingForm" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div class="flex flex-col gap-1 sm:col-span-2">
-              <label for="address" class="text-sm font-medium text-surface-700">Address</label>
-              <input pInputText id="address" formControlName="address" class="w-full" />
-            </div>
-
-            <div class="flex flex-col gap-1">
-              <label for="city" class="text-sm font-medium text-surface-700">City</label>
-              <input pInputText id="city" formControlName="city" class="w-full" />
-            </div>
-
-            <div class="flex flex-col gap-1">
-              <label for="country" class="text-sm font-medium text-surface-700">Country</label>
-              <p-select
-                id="country"
-                formControlName="country"
-                [options]="countries"
-                optionLabel="label"
-                optionValue="value"
-                styleClass="w-full" />
-            </div>
-
-            <div class="flex flex-col gap-1 sm:col-span-2">
-              <label for="shippingMethod" class="text-sm font-medium text-surface-700">Shipping method</label>
-              <p-select
-                id="shippingMethod"
-                [options]="shippingMethods"
-                optionLabel="label"
-                [ngModel]="selectedShipping().value"
-                (ngModelChange)="selectShipping($event)"
-                [ngModelOptions]="{ standalone: true }"
-                optionValue="value"
-                styleClass="w-full" />
-            </div>
-          </form>
-        </p-card>
-      </div>
-
-      <!-- Right column: order summary (simplified) -->
-      <div class="lg:col-span-1">
-        <p-card header="Order summary" styleClass="lg:sticky lg:top-6">
-          <div class="flex flex-col gap-2">
-            <div class="flex justify-between text-sm text-surface-600">
-              <span>Subtotal</span>
-              <span>{{ subtotal() | currency }}</span>
-            </div>
-            <div class="flex justify-between text-sm text-surface-600">
-              <span>Shipping</span>
-              <span>{{ shippingCost() === 0 ? 'Free' : (shippingCost() | currency) }}</span>
-            </div>
-          </div>
-
-          <p-divider />
-
-          <div class="flex justify-between text-base font-semibold ">
-            <span>Total</span>
-            <span>{{ total() | currency }}</span>
-          </div>
-
-          <button
-            pButton
-            type="button"
-            label="Place order"
-            class="mt-6 w-full"
-            (click)="placeOrder()"></button>
-        </p-card>
-      </div>
+      }
     </div>
   }
-</div>
-}
+</main>

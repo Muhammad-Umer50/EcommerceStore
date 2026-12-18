@@ -13,13 +13,6 @@
                 [src]="getMainImage(item)"
                 [alt]="item.name"
               />
-              <p-tag
-                [value]="inventorystatus(item)"
-                [severity]="getSeverity(item.stockQuantity)"
-                class="absolute dark:bg-surface-900!"
-                [style.left.px]="4"
-                [style.top.px]="4"
-              />
             </div>
             <div class="flex flex-col md:flex-row justify-between md:items-center flex-1 gap-6">
               <div class="flex flex-row md:flex-col justify-between items-start gap-2">
@@ -28,6 +21,13 @@
                   <div class="text-lg font-medium text-surface-900 dark:text-surface-0 mt-2">
                     {{ item.name }}
                   </div>
+                  <span
+                    class="inventory-status inventory-status--search"
+                    [class.inventory-status--low]="getSeverity(item) === 'warn'"
+                    [class.inventory-status--sold-out]="getSeverity(item) === 'danger'"
+                  >
+                    {{ inventorystatus(item) }}
+                  </span>
                 </div>
                 <div class="bg-surface-100 dark:bg-surface-700 p-1" style="border-radius: 30px">
                   <div

@@ -1,74 +1,119 @@
-@if(loading()){
-  <p-progressbar mode="indeterminate" [style]="{ height: '6px' }" />
-}
-@else {
-<div class="container mx-auto max-w-6xl p-4 md:p-8 flex flex-col md:flex-row gap-6 md:gap-8 w-full">
-  <div class="gallery w-full md:flex-1 md:max-w-125">
-    <p-galleria
-      [value]="images()"
-      [showIndicators]="true"
-      [showThumbnails]="false"
-      [changeItemOnIndicatorHover]="true">
-      <ng-template #item let-item>
-        <img
-          [src]="mainurl + item.url"
-          class="w-full h-auto block rounded-lg object-cover"
-        />
-      </ng-template>
-    </p-galleria>
+<p-toast position="top-right" />
+
+<main class="product-detail-page">
+  <div class="detail-shell">
+    <p class="detail-breadcrumb">Shop <span>/</span> Product details</p>
+
+    @if (loading()) {
+      <section class="detail-loading" aria-label="Loading product details">
+        <div class="loading-image"></div>
+        <div class="loading-copy">
+          <div class="loading-line short"></div>
+          <div class="loading-line title"></div>
+          <div class="loading-line"></div>
+          <div class="loading-line price"></div>
+          <div class="loading-line button"></div>
+        </div>
+      </section>
+    } @else if (error()) {
+      <section class="detail-message" role="alert">
+        <span class="pi pi-exclamation-circle" aria-hidden="true"></span>
+        <h1>Product unavailable</h1>
+        <p>{{ error() }}</p>
+        @if (currentProductId) {
+          <button class="detail-button secondary" type="button" (click)="retryLoading()">
+            Try again
+          </button>
+        }
+      </section>
+    } @else if (product(); as detail) {
+      <section class="product-detail">
+        <div class="product-gallery">
+          @if (images().length) {
+            <p-galleria
+              [value]="images()"
+              [showIndicators]="images().length > 1"
+              [showThumbnails]="false"
+              [changeItemOnIndicatorHover]="true"
+              [containerStyle]="{ 'max-width': '100%' }"
+              [autoPlay]="false">
+              <ng-template #item let-image>
+                <img
+                  [src]="getImageUrl(image)"
+                  [alt]="detail.name"
+                  class="gallery-image"
+                  (error)="onImageError($event)"
+                />
+              </ng-template>
+            </p-galleria>
+          } @else {
+            <img
+              [src]="placeholderImage"
+              [alt]="detail.name"
+              class="gallery-image"
+            />
+          }
+          <span class="gallery-caption">Product gallery</span>
+        </div>
+
+        <div class="product-information">
+          <p class="product-eyebrow">Thoughtfully selected for you</p>
+          <h1>{{ detail.name }}</h1>
+          <p class="product-description">{{ detail.description }}</p>
+
+          <div class="product-rating" [attr.aria-label]="'Rated ' + detail.rating + ' out of 5'">
+            <span class="rating-stars" aria-hidden="true">
+              @for (star of ratingStars; track star) {
+                <i
+                  class="pi"
+                  [class.pi-star-fill]="star <= detail.rating"
+                  [class.pi-star]="star > detail.rating">
+                </i>
+              }
+            </span>
+            <span>{{ detail.rating | number: '1.1-1' }} <span class="rating-out-of">/ 5</span></span>
+          </div>
+
+          <div class="product-price">
+            @if (detail.priceDiscount > 0) {
+              <span class="current-price">{{ detail.priceDiscount | currency: 'PKR' }}</span>
+              <span class="previous-price">{{ detail.price | currency: 'PKR' }}</span>
+            } @else {
+              <span class="current-price">{{ detail.price | currency: 'PKR' }}</span>
+            }
+          </div>
+
+          <div class="stock-status" [class.out-of-stock]="!detail.isAvailable || detail.stockQuantity <= 0">
+            <span class="stock-dot" aria-hidden="true"></span>
+            @if (detail.isAvailable && detail.stockQuantity > 0) {
+              <span>In stock</span>
+              <span class="stock-quantity">{{ detail.stockQuantity }} available</span>
+            } @else {
+              <span>Currently unavailable</span>
+            }
+          </div>
+
+          <button
+            class="detail-button"
+            type="button"
+            [disabled]="!detail.isAvailable || detail.stockQuantity <= 0 || addingToCart()"
+            (click)="addToCart(detail)">
+            <i [class]="addingToCart() ? 'pi pi-spin pi-spinner' : 'pi pi-shopping-bag'" aria-hidden="true"></i>
+            {{ addingToCart() ? 'Adding to cart…' : 'Add to cart' }}
+          </button>
+
+          <div class="product-assurances">
+            <div>
+              <i class="pi pi-shield" aria-hidden="true"></i>
+              <span>Secure checkout</span>
+            </div>
+            <div>
+              <i class="pi pi-box" aria-hidden="true"></i>
+              <span>Carefully packed</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    }
   </div>
-
-  @if (productDetails) {
-    <aside class="details w-full md:flex-1 py-4 flex flex-col gap-4">
-      <div>
-        <h1 class="text-3xl font-semibold text-white">{{ productDetails.name }}</h1>
-        <p class="text-gray-400 mt-1">{{ productDetails.description }}</p>
-      </div>
-
-      <p-rating
-        [ngModel]="productDetails.rating"
-        [readonly]="true"
-        [stars]="5"
-        styleClass="pointer-events-none">
-      </p-rating>
-
-      <div class="flex items-baseline gap-3">
-        @if (productDetails.priceDiscount > 0) {
-          <span class="text-3xl font-bold text-white">
-            {{ productDetails.priceDiscount | currency }}
-          </span>
-          <span class="text-lg text-gray-500 line-through">
-            {{ productDetails.price | currency }}
-          </span>
-        } @else {
-          <span class="text-3xl font-bold text-white">
-            {{ productDetails.price | currency }}
-          </span>
-        }
-      </div>
-
-      <div class="flex items-center gap-2 text-sm">
-        @if (productDetails.isAvailable && productDetails.stockQuantity > 0) {
-          <span class="inline-block w-2 h-2 rounded-full bg-green-500"></span>
-          <span class="text-green-400 font-medium">In stock</span>
-          <span class="text-gray-500">({{ productDetails.stockQuantity }} available)</span>
-        } @else {
-          <span class="inline-block w-2 h-2 rounded-full bg-red-500"></span>
-          <span class="text-red-400 font-medium">Out of stock</span>
-        }
-      </div>
-<p-toast [style]="{ width: 'clamp(280px, 90vw, 400px)' }" />
-      <p-button
-      pRipple
-      (onClick)="showSuccess()"
-        label="Add to Cart"
-        icon="pi pi-shopping-cart"
-        styleClass="w-full md:w-auto mt-2"
-        [disabled]="!productDetails.isAvailable || productDetails.stockQuantity === 0"
-        (onClick)="addToCart(productDetails)"
-        >
-      </p-button>
-    </aside>
-  }
-</div>
-}
+</main>

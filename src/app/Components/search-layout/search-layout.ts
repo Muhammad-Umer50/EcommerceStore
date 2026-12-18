@@ -2,19 +2,18 @@ import { SearchService } from './../../Services/search-service';
 import { Component, inject, signal } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { DataViewModule } from 'primeng/dataview';
-import { TagModule } from 'primeng/tag';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EMPTY, map, switchMap, tap } from 'rxjs';
 import { ProductItem } from '../../Interfaces/searchlayout-interface';
 import { PaginatorModule, PaginatorState } from 'primeng/paginator';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-search-layout',
   imports: [
     ButtonModule,
     DataViewModule,
-    TagModule,
     CommonModule,
     PaginatorModule,
   ],
@@ -25,7 +24,7 @@ export class SearchLayout {
   private searchService = inject(SearchService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
-  imageBaseUrl = 'https://uecommercestore.runasp.net/';
+  imageBaseUrl = environment.apiUrl;
 
   first = 0;
   rows = 5;
@@ -86,13 +85,10 @@ export class SearchLayout {
   }
 
   inventorystatus(product: ProductItem): string {
-    if (product.stockQuantity > 10) {
-      return 'in stock';
-    } else if (product.stockQuantity > 0) {
-      return 'low stock';
-    } else {
-      return 'out of stock';
+    if (!product.isAvailable || product.stockQuantity <= 0) {
+      return 'sold out';
     }
+    return product.stockQuantity <= 10 ? 'low stock' : 'in stock';
   }
 
   getMainImage(product: ProductItem): string {
@@ -100,14 +96,11 @@ export class SearchLayout {
     return main?.url ?? product.images[0]?.url ?? 'assets/placeholder.png';
   }
 
-  getSeverity(stockQuantity: number): 'success' | 'warn' | 'danger' | 'info' {
-    if (stockQuantity > 10) {
-      return 'success'; // plenty in stock
-    } else if (stockQuantity > 0) {
-      return 'warn'; // low stock
-    } else {
-      return 'danger'; // out of stock
+  getSeverity(product: ProductItem): 'success' | 'warn' | 'danger' {
+    if (!product.isAvailable || product.stockQuantity <= 0) {
+      return 'danger';
     }
+    return product.stockQuantity <= 10 ? 'warn' : 'success';
   }
 
   GotoDetails(id: number): void {

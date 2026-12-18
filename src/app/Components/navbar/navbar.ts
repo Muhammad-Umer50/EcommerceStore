@@ -57,7 +57,7 @@ export class Navbar implements OnInit {
   @Input() userAvatarUrl?: string;
 
   /** Store name / logo text shown on the far left */
-  @Input() storeName = 'Marketa';
+  @Input() storeName = 'CartProLab';
 
   /** Emits the current search text whenever the user submits the search */
   @Output() Search = new EventEmitter<string>();

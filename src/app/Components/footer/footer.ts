@@ -80,9 +80,9 @@ export class Footer {
     {
       title: 'Company',
       links: [
-        { label: 'About Marketa', url: '/about' },
+        { label: 'About CartProLab', url: '/about' },
         { label: 'Careers', url: '/careers' },
-        { label: 'Sell on Marketa', url: '/sell' },
+        { label: 'Sell on CartProLab', url: '/sell' },
         { label: 'Contact us', url: '/contact' },
       ],
     },

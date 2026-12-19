@@ -85,6 +85,6 @@ export class CategoryLayout implements OnInit {
   }
 
   GotoDetails(id: number): void {
-    this.router.navigate(['/product-details', id]);
+    this.router.navigate(['/products', id]);
   }
 }

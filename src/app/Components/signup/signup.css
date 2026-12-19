@@ -3,91 +3,580 @@
 }
 
 .signup-page {
-  perspective: 1000px;
-  background: #faf8fc;
-  transition: background-color 180ms ease;
+  display: grid;
+  min-height: calc(100vh - 8rem);
+  place-items: center;
+  min-height: calc(100svh - 8rem);
+  padding: clamp(14px, 2.5vw, 32px) 18px;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgb(216 180 254 / 24%), transparent 34%),
+    #faf8fc;
+}
+
+.signup-layout {
+  display: grid;
+  width: min(100%, 960px);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  overflow: hidden;
+  border: 1px solid #eee7f2;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 28px 80px rgb(52 27 68 / 12%);
+  animation: signup-shell-in 620ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.signup-intro {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(24px, 3.5vw, 38px);
+  background:
+    radial-gradient(ellipse at 80% 16%, rgb(216 180 254 / 25%), transparent 36%),
+    linear-gradient(150deg, #21102e 0%, #3b1760 52%, #6b21a8 100%);
+  color: #fff;
+  isolation: isolate;
+  animation: signup-intro-in 720ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.signup-brand {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 11px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  opacity: 0;
+  animation: signup-rise-in 520ms 100ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.signup-brand__mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 27%);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 14%);
+  color: #f3e8ff;
+  font-size: 18px;
+  backdrop-filter: blur(8px);
+  animation: signup-mark-float 5s 800ms ease-in-out infinite;
+}
+
+.signup-intro__copy,
+.signup-benefits {
+  position: relative;
+  z-index: 1;
+}
+
+.signup-intro__copy {
+  opacity: 0;
+  animation: signup-rise-in 600ms 180ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.signup-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #8b5ab5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.signup-intro .signup-eyebrow {
+  color: #e9d5ff;
+}
+
+.signup-intro__copy h1 {
+  margin: 18px 0 14px;
+  font-size: clamp(34px, 4.5vw, 50px);
+  font-weight: 780;
+  letter-spacing: -0.06em;
+  line-height: 1.04;
+}
+
+.signup-intro__copy h1 span {
+  color: #d8b4fe;
+}
+
+.signup-intro__copy > p:last-child {
+  max-width: 330px;
+  margin: 0;
+  color: #e6d9f0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.signup-benefits {
+  display: grid;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 18%);
+}
+
+.signup-benefit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: signup-rise-in 480ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.signup-benefit:nth-child(1) {
+  animation-delay: 320ms;
+}
+
+.signup-benefit:nth-child(2) {
+  animation-delay: 410ms;
+}
+
+.signup-benefit__icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 10%);
+  color: #e9d5ff;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.signup-benefit:hover .signup-benefit__icon {
+  transform: translateY(-2px) rotate(-4deg);
+  background: rgb(255 255 255 / 18%);
+}
+
+.signup-benefit strong,
+.signup-benefit small {
+  display: block;
+}
+
+.signup-benefit strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.signup-benefit small {
+  margin-top: 3px;
+  color: #d5c2e6;
+  font-size: 11px;
+}
+
+.signup-orbit {
+  position: absolute;
+  z-index: -1;
+  width: 250px;
+  height: 250px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.signup-orbit--one {
+  top: 21%;
+  right: -150px;
+  box-shadow: 0 0 0 24px rgb(255 255 255 / 3%), 0 0 0 50px rgb(255 255 255 / 2%);
+  animation: signup-orbit-drift 18s ease-in-out infinite;
+}
+
+.signup-orbit--two {
+  right: 12%;
+  bottom: -205px;
+  width: 300px;
+  height: 300px;
+  animation: signup-orbit-drift 24s 1s ease-in-out infinite reverse;
+}
+
+.signup-spark {
+  position: absolute;
+  z-index: 0;
+  color: rgb(243 232 255 / 75%);
+  pointer-events: none;
+}
+
+.signup-spark--one {
+  top: 36%;
+  right: 14%;
+  font-size: 17px;
+  animation: signup-sparkle 3s ease-in-out infinite;
+}
+
+.signup-spark--two {
+  top: 18%;
+  right: 27%;
+  font-size: 14px;
+  animation: signup-sparkle 3.6s 700ms ease-in-out infinite;
 }
 
 .signup-card {
-  border: 0;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 42px);
   background: #fff;
-  box-shadow: 0 22px 60px rgb(74 29 112 / 9%);
-  transform-origin: center;
-  animation: signup-card-enter 600ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  opacity: 0;
+  animation: signup-card-in 620ms 120ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 .signup-heading {
-  background: #f6effb;
-  animation: signup-content-enter 520ms 100ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  margin-bottom: 18px;
+  opacity: 0;
+  animation: signup-rise-in 470ms 220ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
-:host-context(.app-dark) .signup-page {
-  background: #000;
+.signup-heading__icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 14px;
+  place-items: center;
+  border: 1px solid #e9d5ff;
+  border-radius: 15px;
+  background: #faf5ff;
+  color: #7e22ce;
+  font-size: 19px;
+  animation: signup-icon-pop 600ms 340ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
-:host-context(.app-dark) .signup-card {
-  background: #050407;
-  box-shadow: 0 22px 60px rgb(0 0 0 / 48%);
+.signup-heading h2 {
+  margin: 8px 0 6px;
+  color: #211a26;
+  font-size: clamp(25px, 3vw, 32px);
+  font-weight: 760;
+  letter-spacing: -0.045em;
 }
 
-:host-context(.app-dark) .signup-heading {
-  background: #120d18;
+.signup-heading > p:last-child {
+  margin: 0;
+  color: #756a7d;
+  font-size: 14px;
 }
 
-:host-context(.app-dark) .signup-heading > .pi {
-  color: #c084fc;
-}
-
-.signup-heading > .pi {
-  animation: signup-icon-enter 650ms 170ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .signup-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
   opacity: 0;
-  animation: signup-field-enter 440ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+  animation: signup-rise-in 440ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 .signup-field--name {
-  animation-delay: 150ms;
-}
-
-.signup-field--email {
-  animation-delay: 225ms;
-}
-
-.signup-field--password {
   animation-delay: 300ms;
 }
 
-.signup-submit {
-  opacity: 0;
-  animation: signup-field-enter 440ms 380ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+.signup-field--email {
+  animation-delay: 380ms;
 }
 
-:host ::ng-deep .signup-field .p-inputtext {
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+.signup-field--password {
+  animation-delay: 460ms;
 }
 
-:host ::ng-deep .signup-field .p-inputtext:focus {
+.signup-field label {
+  color: #34283d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.signup-control {
+  position: relative;
+}
+
+.signup-control > .pi {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 14px;
+  color: #9a8ba3;
+  font-size: 14px;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+:host ::ng-deep .signup-control .p-inputtext {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px 0 42px;
+  border: 1px solid #e7dfeb;
+  border-radius: 12px;
+  background: #fdfcff;
+  color: #211a26;
+  font-size: 14px;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+:host ::ng-deep .signup-control .p-inputtext::placeholder {
+  color: #a397ad;
+}
+
+:host ::ng-deep .signup-control .p-inputtext:focus {
+  border-color: #a855f7;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(168 85 247 / 12%);
   transform: translateY(-1px);
 }
 
-@keyframes signup-card-enter {
+:host ::ng-deep .signup-control .p-inputtext.ng-invalid.ng-dirty,
+:host ::ng-deep .signup-password.ng-invalid.ng-dirty .p-password-input {
+  border-color: #d95a70;
+}
+
+:host ::ng-deep .signup-password {
+  display: flex;
+  width: 100%;
+}
+
+:host ::ng-deep .signup-password .p-password-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 44px 0 14px;
+  border: 1px solid #e7dfeb;
+  border-radius: 12px;
+  background: #fdfcff;
+  color: #211a26;
+  font-size: 14px;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+:host ::ng-deep .signup-password .p-password-input::placeholder {
+  color: #a397ad;
+}
+
+:host ::ng-deep .signup-password .p-password-input:focus {
+  border-color: #a855f7;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(168 85 247 / 12%);
+  transform: translateY(-1px);
+}
+
+:host ::ng-deep .signup-password .p-password-toggle-mask {
+  color: #85758f;
+}
+
+.signup-hint,
+.signup-error {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.signup-hint {
+  color: #817588;
+}
+
+.signup-error,
+.signup-server-error {
+  color: #b42345;
+}
+
+.signup-server-error {
+  margin: -4px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #f4c8d0;
+  border-radius: 10px;
+  background: #fff5f6;
+  font-size: 12px;
+  line-height: 1.5;
+  animation: signup-error-in 220ms ease-out both;
+}
+
+:host ::ng-deep .signup-submit,
+:host ::ng-deep .signup-submit__button {
+  width: 100%;
+}
+
+:host ::ng-deep .signup-submit__button {
+  min-height: 46px;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #7e22ce, #9333ea 55%, #a855f7);
+  box-shadow: 0 9px 20px rgb(126 34 206 / 20%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 750;
+  transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  animation: signup-rise-in 440ms 540ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+:host ::ng-deep .signup-submit__button:not(:disabled):hover {
+  filter: brightness(1.06);
+  box-shadow: 0 12px 24px rgb(126 34 206 / 26%);
+  transform: translateY(-1px);
+}
+
+:host ::ng-deep .signup-submit__button:focus-visible {
+  outline: 3px solid rgb(126 34 206 / 28%);
+  outline-offset: 3px;
+}
+
+.signup-divider {
+  padding: 0 10px;
+  color: #a397ad;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  animation: signup-fade-in 400ms 610ms ease both;
+}
+
+.signup-login {
+  margin: -4px 0 0;
+  color: #756a7d;
+  font-size: 13px;
+  text-align: center;
+  opacity: 0;
+  animation: signup-rise-in 420ms 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.signup-login a {
+  color: #7e22ce;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.signup-login a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.signup-secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 16px 0 0;
+  color: #92879a;
+  font-size: 11px;
+  opacity: 0;
+  animation: signup-fade-in 480ms 700ms ease both;
+}
+
+:host-context(.app-dark) .signup-page {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgb(126 34 206 / 16%), transparent 34%),
+    #000;
+}
+
+:host-context(.app-dark) .signup-layout,
+:host-context(.app-dark) .signup-card {
+  border-color: #332440;
+  background: #0b0a0d;
+}
+
+:host-context(.app-dark) .signup-card {
+  background: #0b0a0d;
+}
+
+:host-context(.app-dark) .signup-heading h2,
+:host-context(.app-dark) .signup-field label {
+  color: #f8f5fb;
+}
+
+:host-context(.app-dark) .signup-heading > p:last-child,
+:host-context(.app-dark) .signup-hint,
+:host-context(.app-dark) .signup-login {
+  color: #c4b5d3;
+}
+
+:host-context(.app-dark) .signup-heading__icon {
+  border-color: #49345b;
+  background: #21172b;
+  color: #d8b4fe;
+}
+
+:host-context(.app-dark) ::ng-deep .signup-control .p-inputtext,
+:host-context(.app-dark) ::ng-deep .signup-password .p-password-input {
+  border-color: #49345b;
+  background: #131018;
+  color: #f8f5fb;
+}
+
+:host-context(.app-dark) ::ng-deep .signup-control .p-inputtext:focus,
+:host-context(.app-dark) ::ng-deep .signup-password .p-password-input:focus {
+  border-color: #c084fc;
+  background: #0b0a0d;
+  box-shadow: 0 0 0 4px rgb(192 132 252 / 14%);
+}
+
+:host-context(.app-dark) ::ng-deep .signup-control .p-inputtext::placeholder,
+:host-context(.app-dark) ::ng-deep .signup-password .p-password-input::placeholder {
+  color: #9d8da8;
+}
+
+:host-context(.app-dark) .signup-login a {
+  color: #d8b4fe;
+}
+
+:host-context(.app-dark) .signup-server-error {
+  border-color: #5a2a3a;
+  background: #29141b;
+  color: #ffb5c2;
+}
+
+:host-context(.app-dark) .signup-secure {
+  color: #a89bb1;
+}
+
+@keyframes signup-shell-in {
   from {
     opacity: 0;
-    transform: translateY(20px) rotateX(1.5deg) scale(0.985);
+    transform: translateY(18px) scale(0.99);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0) rotateX(0) scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
-@keyframes signup-content-enter {
+@keyframes signup-intro-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes signup-card-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateX(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes signup-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 
   to {
@@ -96,25 +585,23 @@
   }
 }
 
-@keyframes signup-field-enter {
+@keyframes signup-fade-in {
   from {
     opacity: 0;
-    transform: translateY(9px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
-@keyframes signup-icon-enter {
+@keyframes signup-icon-pop {
   0% {
     opacity: 0;
-    transform: scale(0.7) rotate(-8deg);
+    transform: scale(0.72) rotate(-9deg);
   }
 
-  70% {
+  72% {
     opacity: 1;
     transform: scale(1.08) rotate(3deg);
   }
@@ -125,12 +612,157 @@
   }
 }
 
+@keyframes signup-mark-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes signup-orbit-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-10px, 12px, 0) scale(1.04);
+  }
+}
+
+@keyframes signup-sparkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.85) rotate(-8deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(8deg);
+  }
+}
+
+@keyframes signup-error-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .signup-page {
+    min-height: calc(100vh - 7rem);
+    min-height: calc(100svh - 7rem);
+    padding: 14px 12px 20px;
+  }
+
+  .signup-layout {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    border-radius: 22px;
+  }
+
+  .signup-intro {
+    min-height: 185px;
+    gap: 20px;
+    padding: 18px 22px;
+    animation-name: signup-intro-in;
+  }
+
+  .signup-intro__copy h1 {
+    margin: 12px 0 8px;
+    font-size: clamp(27px, 7vw, 36px);
+  }
+
+  .signup-intro__copy > p:last-child {
+    max-width: 430px;
+    font-size: 12px;
+  }
+
+  .signup-benefits {
+    display: none;
+  }
+
+  .signup-orbit--one {
+    top: 7%;
+    right: -172px;
+  }
+
+  .signup-spark--one {
+    top: 68%;
+    right: 11%;
+  }
+
+  .signup-spark--two {
+    top: 16%;
+    right: 18%;
+  }
+
+  .signup-card {
+    padding: 24px clamp(20px, 6vw, 38px) 20px;
+  }
+
+  .signup-heading {
+    margin-bottom: 16px;
+  }
+
+  .signup-heading__icon {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 12px;
+    border-radius: 13px;
+  }
+
+  .signup-secure {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .signup-intro {
+    min-height: 170px;
+    padding: 16px;
+  }
+
+  .signup-card {
+    padding: 20px 16px 18px;
+  }
+
+  .signup-form {
+    gap: 13px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+
+  .signup-layout,
+  .signup-brand,
+  .signup-intro__copy,
+  .signup-benefit,
+  .signup-card,
+  .signup-heading,
+  .signup-field,
+  .signup-login,
+  .signup-secure,
+  :host ::ng-deep .signup-submit__button {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

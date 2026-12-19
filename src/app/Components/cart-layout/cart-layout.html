@@ -65,7 +65,7 @@
                   <article class="cart-line">
                     <a
                       class="cart-line__image-link"
-                      [routerLink]="['/product-details', item.productId]"
+                      [routerLink]="['/products', item.productId]"
                       [attr.aria-label]="'View ' + item.cartProductDto.name"
                     >
                       <img
@@ -81,7 +81,7 @@
                     <div class="cart-line__details">
                       <a
                         class="cart-line__name"
-                        [routerLink]="['/product-details', item.productId]"
+                        [routerLink]="['/products', item.productId]"
                       >
                         {{ item.cartProductDto.name }}
                       </a>

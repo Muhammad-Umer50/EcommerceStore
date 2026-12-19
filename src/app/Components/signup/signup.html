@@ -1,115 +1,128 @@
 <p-toast />
 
-<div class="signup-page flex items-center justify-center min-h-screen px-4">
-    <div class="signup-card card !p-0 w-full max-w-md overflow-hidden rounded-2xl shadow-lg">
+<main class="signup-page">
+  <div class="signup-layout">
+    <aside class="signup-intro">
+      <a class="signup-brand" routerLink="/" aria-label="CartProLab home">
+        <span class="signup-brand__mark"><i class="pi pi-shopping-bag" aria-hidden="true"></i></span>
+        <span>CartProLab</span>
+      </a>
 
-        <!-- Header -->
-        <div class="signup-heading flex flex-col items-center gap-1 text-center pt-10 pb-4 px-6">
-            <i class="pi pi-sparkles text-3xl text-purple-500 mb-1"></i>
-            <span class="text-xl font-semibold text-surface-900 dark:text-surface-0">Create your account</span>
-            <span class="text-sm text-surface-500">Join us — it only takes a minute</span>
+      <div class="signup-intro__copy">
+        <p class="signup-eyebrow"><i class="pi pi-sparkles" aria-hidden="true"></i> A better way to shop</p>
+        <h1>Good finds.<br /><span>Right on time.</span></h1>
+        <p>Make an account and keep all your favorites, orders, and everyday essentials in one place.</p>
+      </div>
+
+      <div class="signup-benefits">
+        <div class="signup-benefit">
+          <span class="signup-benefit__icon"><i class="pi pi-bolt" aria-hidden="true"></i></span>
+          <span><strong>Easy checkout</strong><small>Get to the good part faster</small></span>
+        </div>
+        <div class="signup-benefit">
+          <span class="signup-benefit__icon"><i class="pi pi-box" aria-hidden="true"></i></span>
+          <span><strong>Order updates</strong><small>Know what’s on its way</small></span>
+        </div>
+      </div>
+
+      <span class="signup-orbit signup-orbit--one" aria-hidden="true"></span>
+      <span class="signup-orbit signup-orbit--two" aria-hidden="true"></span>
+      <i class="pi pi-star-fill signup-spark signup-spark--one" aria-hidden="true"></i>
+      <i class="pi pi-sparkles signup-spark signup-spark--two" aria-hidden="true"></i>
+    </aside>
+
+    <section class="signup-card" aria-labelledby="signup-title">
+      <header class="signup-heading">
+        <span class="signup-heading__icon"><i class="pi pi-user-plus" aria-hidden="true"></i></span>
+        <p class="signup-eyebrow">Join the community</p>
+        <h2 id="signup-title">Create your account</h2>
+        <p>It only takes a minute to get started.</p>
+      </header>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="signup-form">
+        <div class="signup-field signup-field--name">
+          <label for="fullName">Full name</label>
+          <div class="signup-control">
+            <i class="pi pi-user" aria-hidden="true"></i>
+            <input
+              pInputText
+              id="fullName"
+              type="text"
+              formControlName="fullName"
+              placeholder="Your name"
+              autocomplete="name"
+              [class.ng-invalid]="isInvalid('fullName')"
+              [class.ng-dirty]="isInvalid('fullName')"
+            />
+          </div>
+          @if (isInvalid('fullName')) {
+            <small class="signup-error" role="alert">Full name must be at least 2 characters.</small>
+          }
         </div>
 
-        <!-- Form -->
-        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="signup-form flex flex-col gap-4 px-8 py-8">
-
-            <!-- Full Name -->
-            <div class="signup-field signup-field--name flex flex-col gap-2">
-                <label for="fullName" class="text-sm font-medium">Full Name</label>
-                <input
-                    pInputText
-                    id="fullName"
-                    type="text"
-                    formControlName="fullName"
-                    placeholder="John Doe"
-                    class="w-full"
-                    [class.ng-invalid]="isInvalid('fullName')"
-                    [class.ng-dirty]="isInvalid('fullName')"
-                />
-                @if (isInvalid('fullName')) {
-                    <p-message severity="error" variant="simple" size="small">
-                        Full name must be at least 2 characters.
-                    </p-message>
-                }
-            </div>
-
-
-
-            <!-- Email -->
-            <div class="signup-field signup-field--email flex flex-col gap-2">
-                <label for="email" class="text-sm font-medium">Email</label>
-                <input
-                    pInputText
-                    id="email"
-                    type="email"
-                    formControlName="email"
-                    placeholder="john@example.com"
-                    class="w-full"
-                    [class.ng-invalid]="isInvalid('email')"
-                    [class.ng-dirty]="isInvalid('email')"
-                />
-                @if (isInvalid('email')) {
-                    <p-message severity="error" variant="simple" size="small">
-                        Enter a valid email address.
-                    </p-message>
-                }
-            </div>
-
-            <!-- Password -->
-            <div class="signup-field signup-field--password flex flex-col gap-2">
-                <label for="password" class="text-sm font-medium">Password</label>
-                <p-password
-                    inputId="password"
-                    formControlName="password"
-                    [toggleMask]="true"
-                    [feedback]="true"
-                    styleClass="w-full"
-                    inputStyleClass="w-full"
-                    placeholder="At least 8 characters"
-                    [class.ng-invalid]="isInvalid('password')"
-                    [class.ng-dirty]="isInvalid('password')"
-                />
-                @if (isInvalid('password')) {
-                    <p-message severity="error" variant="simple" size="small">
-                        Must be 8+ characters with upper, lower & a number.
-                    </p-message>
-                }
-            </div>
-
-
-            <!-- Terms
-            <div class="flex flex-col gap-2 mt-1">
-                <div class="flex items-center gap-2">
-                    <p-checkbox formControlName="acceptTerms" [binary]="true" inputId="acceptTerms" />
-                    <label for="acceptTerms" class="text-sm text-surface-600 dark:text-surface-300">
-                        I agree to the <a href="#" class="text-primary-500 hover:underline">Terms</a> &amp;
-                        <a href="#" class="text-primary-500 hover:underline">Privacy Policy</a>
-                    </label>
-                </div>
-                @if (isInvalid('acceptTerms')) {
-                    <p-message severity="error" variant="simple" size="small">
-                        You must accept the terms to continue.
-                    </p-message>
-                }
-            </div> -->
-
-            <!-- Submit -->
-            <p-button
-                type="submit"
-                label="Create Account"
-                icon="pi pi-user-plus"
-                severity="primary"
-                [loading]="loading()"
-                class="signup-submit"
-                styleClass="w-full !py-3 !font-semibold !rounded-lg mt-2"
+        <div class="signup-field signup-field--email">
+          <label for="email">Email address</label>
+          <div class="signup-control">
+            <i class="pi pi-envelope" aria-hidden="true"></i>
+            <input
+              pInputText
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              [class.ng-invalid]="isInvalid('email')"
+              [class.ng-dirty]="isInvalid('email')"
             />
+          </div>
+          @if (isInvalid('email')) {
+            <small class="signup-error" role="alert">Enter a valid email address.</small>
+          }
+        </div>
 
-            <p-divider align="center"><span class="text-xs text-surface-400">OR</span></p-divider>
+        <div class="signup-field signup-field--password">
+          <label for="password">Password</label>
+          <p-password
+            inputId="password"
+            formControlName="password"
+            [toggleMask]="true"
+            [feedback]="true"
+            styleClass="signup-password"
+            inputStyleClass="signup-password__input"
+            placeholder="At least 3 characters"
+            autocomplete="new-password"
+            [class.ng-invalid]="isInvalid('password')"
+            [class.ng-dirty]="isInvalid('password')"
+          />
+          <small class="signup-hint">Use at least 3 characters.</small>
+          @if (isInvalid('password')) {
+            <small class="signup-error" role="alert">Password must be at least 3 characters.</small>
+          }
+        </div>
 
-            <p class="text-center text-sm text-surface-500">
-                Already have an account?
-                <a [routerLink]="'/signin'" class="text-primary-500 font-medium hover:underline">Log in</a>
-            </p>
-        </form>
-    </div>
-</div>
+        @if (errorMessage()) {
+          <p class="signup-server-error" role="alert">{{ errorMessage() }}</p>
+        }
+
+        <p-button
+          type="submit"
+          label="Create account"
+          icon="pi pi-arrow-right"
+          iconPos="right"
+          [loading]="loading()"
+          class="signup-submit"
+          styleClass="signup-submit__button"
+        />
+
+        <p-divider align="center"><span class="signup-divider">OR</span></p-divider>
+
+        <p class="signup-login">
+          Already have an account?
+          <a routerLink="/signin">Log in</a>
+        </p>
+      </form>
+
+      <p class="signup-secure">Your details stay safe and secure</p>
+    </section>
+  </div>
+</main>

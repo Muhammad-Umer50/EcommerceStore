@@ -13,8 +13,6 @@ import {
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { ButtonModule } from 'primeng/button';
-import { CheckboxModule } from 'primeng/checkbox';
-import { MessageModule } from 'primeng/message';
 import { DividerModule } from 'primeng/divider';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
@@ -37,8 +35,6 @@ function passwordsMatch(control: AbstractControl): ValidationErrors | null {
     InputTextModule,
     PasswordModule,
     ButtonModule,
-    CheckboxModule,
-    MessageModule,
     DividerModule,
     ToastModule,
     RouterLink

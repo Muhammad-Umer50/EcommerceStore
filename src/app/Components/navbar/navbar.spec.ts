@@ -50,7 +50,7 @@ describe('Navbar', () => {
 
     component.onSearchSubmit();
 
-    expect(navigate).toHaveBeenCalledWith(['/search-layout', 'running shoes']);
+    expect(navigate).toHaveBeenCalledWith(['/search', 'running shoes']);
   });
 
   it('opens the selected product from search suggestions', () => {
@@ -63,7 +63,7 @@ describe('Navbar', () => {
       price: 89,
     });
 
-    expect(navigate).toHaveBeenCalledWith(['/product-details', 42]);
+    expect(navigate).toHaveBeenCalledWith(['/products', 42]);
   });
 
   it('toggles the site theme from the header button', () => {

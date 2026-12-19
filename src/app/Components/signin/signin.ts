@@ -2,13 +2,12 @@ import { AuthService } from './../../AuthServices/auth-service';
 import { Component, inject, signal } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
-import { DividerModule } from 'primeng/divider';
 import { InputTextModule } from 'primeng/inputtext';
-import { ActivatedRoute, Router } from '@angular/router'
+import { ActivatedRoute, Router, RouterLink } from '@angular/router'
 import { TokenService } from '../../AuthServices/token-service';
 @Component({
   selector: 'app-signin',
-  imports: [ReactiveFormsModule, ButtonModule, DividerModule, InputTextModule],
+  imports: [ReactiveFormsModule, ButtonModule, InputTextModule, RouterLink],
   templateUrl: './signin.html',
   styleUrl: './signin.css',
 })
@@ -48,7 +47,4 @@ export class Signin {
     });
   }
 
-  gotosignup(): void {
-    this.router.navigate(['/signup']);
-  }
 }

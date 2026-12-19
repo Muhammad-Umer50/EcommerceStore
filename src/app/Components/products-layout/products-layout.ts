@@ -11,6 +11,7 @@ import { ProductService } from '../../Services/product-service';
 import { environment } from '../../../environments/environment';
 
 const PAGE_SIZES = [10, 20, 30];
+const LAYOUT_STORAGE_KEY = 'products-layout-mode';
 
 @Component({
   selector: 'app-products-layout',
@@ -47,6 +48,11 @@ export class ProductsLayout implements OnInit, OnDestroy {
   private pendingScrollRestore: number | null = null;
 
   ngOnInit(): void {
+    const savedLayout = localStorage.getItem(LAYOUT_STORAGE_KEY);
+    if (savedLayout === 'grid' || savedLayout === 'list') {
+      this.layout = savedLayout;
+    }
+
     const savedScrollPosition = Number(sessionStorage.getItem('home-scroll-position'));
     this.pendingScrollRestore = Number.isFinite(savedScrollPosition) && savedScrollPosition > 0
       ? savedScrollPosition
@@ -133,6 +139,11 @@ export class ProductsLayout implements OnInit, OnDestroy {
     });
   }
 
+  onLayoutChange(layout: 'grid' | 'list'): void {
+    this.layout = layout;
+    localStorage.setItem(LAYOUT_STORAGE_KEY, layout);
+  }
+
   getMainImage(product: ProductInterface): string {
     const imageUrl = product.images?.find(image => image.isMain && image.url)?.url
       ?? product.images?.find(image => image.url)?.url;
@@ -173,6 +184,6 @@ export class ProductsLayout implements OnInit, OnDestroy {
   }
 
   GotoDetails(id: number): void {
-    this.router.navigate(['/product-details', id]);
+    this.router.navigate(['/products', id]);
   }
 }

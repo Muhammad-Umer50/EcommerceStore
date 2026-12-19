@@ -2,6 +2,139 @@
   display: block;
 }
 
+:host ::ng-deep .product-details-toast {
+  z-index: 1200;
+  width: min(420px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  top: calc(88px + env(safe-area-inset-top)) !important;
+  right: max(16px, env(safe-area-inset-right)) !important;
+}
+
+:host ::ng-deep .product-details-toast .p-toast-message {
+  overflow: hidden;
+  border: 1px solid #e8ddf1;
+  border-left: 4px solid #7e22ce;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 96%);
+  box-shadow: 0 16px 42px rgb(34 17 48 / 18%);
+  color: #211a26;
+  backdrop-filter: blur(14px);
+}
+
+:host ::ng-deep .product-details-toast .p-toast-message-success {
+  border-left-color: #16845b;
+}
+
+:host ::ng-deep .product-details-toast .p-toast-message-error {
+  border-left-color: #c43d55;
+}
+
+:host ::ng-deep .product-details-toast .p-toast-message-info {
+  border-left-color: #7e22ce;
+}
+
+:host ::ng-deep .product-details-toast .p-toast-message-content {
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 12px;
+}
+
+:host ::ng-deep .product-details-toast .p-toast-message-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: #f3e8ff;
+  color: #7e22ce;
+  font-size: 17px;
+}
+
+:host ::ng-deep .product-details-toast .p-toast-message-success .p-toast-message-icon {
+  background: #e7f7ef;
+  color: #16845b;
+}
+
+:host ::ng-deep .product-details-toast .p-toast-message-error .p-toast-message-icon {
+  background: #fff0f2;
+  color: #c43d55;
+}
+
+:host ::ng-deep .product-details-toast .p-toast-message-text {
+  min-width: 0;
+  flex: 1;
+  padding-top: 1px;
+}
+
+:host ::ng-deep .product-details-toast .p-toast-summary {
+  display: block;
+  margin-bottom: 4px;
+  color: #211a26;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+:host ::ng-deep .product-details-toast .p-toast-detail {
+  margin: 0;
+  color: #62566b;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+:host ::ng-deep .product-details-toast .p-toast-close-button {
+  flex: 0 0 auto;
+  margin: -4px -4px 0 0;
+  border-radius: 8px;
+  color: #6f627a;
+}
+
+:host ::ng-deep .product-details-toast .p-toast-close-button:hover {
+  background: #f3e8ff;
+  color: #4c1d75;
+}
+
+:host-context(.app-dark) ::ng-deep .product-details-toast .p-toast-message {
+  border-color: #49345b;
+  background: rgb(19 16 24 / 97%);
+  color: #f8f5fb;
+}
+
+:host-context(.app-dark) ::ng-deep .product-details-toast .p-toast-summary {
+  color: #f8f5fb;
+}
+
+:host-context(.app-dark) ::ng-deep .product-details-toast .p-toast-detail {
+  color: #c4b5d3;
+}
+
+:host-context(.app-dark) ::ng-deep .product-details-toast .p-toast-message-icon {
+  background: #2a1b38;
+  color: #d8b4fe;
+}
+
+:host-context(.app-dark) ::ng-deep .product-details-toast .p-toast-message-success .p-toast-message-icon {
+  background: #123528;
+  color: #72d6a8;
+}
+
+:host-context(.app-dark) ::ng-deep .product-details-toast .p-toast-message-error .p-toast-message-icon {
+  background: #3a1c26;
+  color: #ff9aab;
+}
+
+:host-context(.app-dark) ::ng-deep .product-details-toast .p-toast-close-button {
+  color: #c4b5d3;
+}
+
+:host-context(.app-dark) ::ng-deep .product-details-toast .p-toast-close-button:hover {
+  background: #2a1b38;
+  color: #fff;
+}
+
 .product-detail-page {
   --detail-text-primary: #111827;
   --detail-text-secondary: #1f2937;
@@ -452,6 +585,30 @@
 
   .loading-image {
     min-height: min(82vw, 440px);
+  }
+}
+
+@media (max-width: 800px) {
+  :host ::ng-deep .product-details-toast {
+    top: calc(132px + env(safe-area-inset-top)) !important;
+    right: auto !important;
+    left: 50% !important;
+    width: calc(100vw - 24px);
+    max-width: 440px;
+    transform: translateX(-50%);
+  }
+
+  :host ::ng-deep .product-details-toast .p-toast-message-content {
+    gap: 10px;
+    padding: 11px 10px;
+  }
+
+  :host ::ng-deep .product-details-toast .p-toast-message-icon {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    border-radius: 10px;
+    font-size: 15px;
   }
 }
 

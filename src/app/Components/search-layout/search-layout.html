@@ -1,67 +1,109 @@
-<div class="card">
-  <p-dataview #dv [value]="(products$ | async) ?? []">
-    <ng-template #list let-items>
-      <div class="grid grid-cols-12 gap-4 grid-nogutter">
-        <div class="col-span-12" *ngFor="let item of items; let first = first">
-          <div
-            class="flex flex-col sm:flex-row sm:items-center p-6 gap-4"
-            [ngClass]="{ 'border-t border-surface-200 dark:border-surface-700': !first }"
-          >
-            <div class="md:w-40 relative" (click)="GotoDetails(item.id)">
-              <img
-                class="block xl:block mx-auto rounded-border w-full"
-                [src]="getMainImage(item)"
-                [alt]="item.name"
-              />
+<main class="search-page">
+  <section class="search-results" aria-labelledby="search-title">
+    <header class="search-results__header">
+      <div>
+        <p class="search-results__eyebrow"><i class="pi pi-search" aria-hidden="true"></i> Product search</p>
+        <h1 id="search-title">Results for <span>{{ searchTerm }}</span></h1>
+      </div>
+      @if (!loading && !hasError && totalRecords > 0) {
+        <span class="search-results__count">
+          {{ totalRecords }} {{ totalRecords === 1 ? 'product' : 'products' }}
+        </span>
+      }
+    </header>
+
+    @if (products$ | async; as products) {
+      @if (loading) {
+        <div class="search-skeleton-list" aria-label="Loading search results" aria-busy="true">
+          @for (item of [1, 2, 3, 4, 5]; track item) {
+            <div class="search-skeleton">
+              <div class="search-skeleton__image"></div>
+              <div class="search-skeleton__content">
+                <span class="search-skeleton__line search-skeleton__line--short"></span>
+                <span class="search-skeleton__line"></span>
+                <span class="search-skeleton__line search-skeleton__line--medium"></span>
+              </div>
             </div>
-            <div class="flex flex-col md:flex-row justify-between md:items-center flex-1 gap-6">
-              <div class="flex flex-row md:flex-col justify-between items-start gap-2">
-                <div>
-                  <span class="font-medium text-secondary text-sm">{{ item.category }}</span>
-                  <div class="text-lg font-medium text-surface-900 dark:text-surface-0 mt-2">
-                    {{ item.name }}
+          }
+        </div>
+      } @else if (hasError) {
+        <div class="search-message" role="alert">
+          <span class="search-message__icon"><i class="pi pi-wifi" aria-hidden="true"></i></span>
+          <h2>Search is temporarily unavailable</h2>
+          <p>We couldn't load these results. Try searching again in a moment.</p>
+        </div>
+      } @else if (products.length === 0) {
+        <div class="search-message">
+          <span class="search-message__icon"><i class="pi pi-inbox" aria-hidden="true"></i></span>
+          <h2>No products found</h2>
+          <p>Try a different search term or check the spelling.</p>
+        </div>
+      } @else {
+        <div class="search-list">
+          @for (item of products; track item.id) {
+            <article class="search-item" [class.search-item--unavailable]="getSeverity(item) === 'danger'">
+              <a
+                class="search-item__image-link"
+                [routerLink]="['/products', item.id]"
+                [attr.aria-label]="'View ' + item.name"
+              >
+                <img
+                  class="search-item__image"
+                  [src]="getMainImage(item)"
+                  [alt]="item.name"
+                  loading="lazy"
+                  decoding="async"
+                  (error)="onImageError($event)"
+                />
+              </a>
+
+              <div class="search-item__body">
+                <div class="search-item__heading">
+                  <div>
+                    <h2 class="search-item__title">{{ item.name }}</h2>
+                    <p class="search-item__description">{{ item.description }}</p>
                   </div>
-                  <span
-                    class="inventory-status inventory-status--search"
-                    [class.inventory-status--low]="getSeverity(item) === 'warn'"
-                    [class.inventory-status--sold-out]="getSeverity(item) === 'danger'"
-                  >
-                    {{ inventorystatus(item) }}
+                  <span class="search-item__rating" [attr.aria-label]="item.rating + ' out of 5 stars'">
+                    <i class="pi pi-star-fill" aria-hidden="true"></i>
+                    {{ item.rating | number: '1.1-1' }}
                   </span>
                 </div>
-                <div class="bg-surface-100 dark:bg-surface-700 p-1" style="border-radius: 30px">
-                  <div
-                    class="bg-surface-0 dark:bg-surface-900 flex items-center gap-2 justify-center py-1 px-2"
-                    style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)"
+                <p
+                  class="inventory-status inventory-status--search"
+                  [class.inventory-status--low]="getSeverity(item) === 'warn'"
+                  [class.inventory-status--sold-out]="getSeverity(item) === 'danger'"
+                >
+                  {{ inventorystatus(item) }}
+                </p>
+                <div class="search-item__footer">
+                  <span class="search-item__price">{{ item.price | currency: 'PKR':'Rs. ':'1.0-0' }}</span>
+                  <a
+                    class="search-item__action"
+                    [routerLink]="['/products', item.id]"
+                    [attr.aria-label]="'View details for ' + item.name"
                   >
-                    <span class="text-surface-900 dark:text-surface-0 font-medium text-sm">{{ item.rating }}</span>
-                    <i class="pi pi-star-fill text-yellow-500"></i>
-                  </div>
+                    View details <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+                  </a>
                 </div>
               </div>
-              <div class="flex flex-col md:items-end gap-8">
-                <span class="text-xl font-semibold text-surface-900 dark:text-surface-0">{{ '$' + item.price }}</span>
-                <div class="flex flex-row-reverse md:flex-row gap-2">
-                  <p-button icon="pi pi-heart" [outlined]="true" />
-                  <p-button
-                    icon="pi pi-shopping-cart"
-                    class="flex-auto md:flex-initial whitespace-nowrap"
-                    label="Buy Now"
-                    (onClick)="GotoDetails(item.id)"
-                  />
-                </div>
-              </div>
+            </article>
+          }
+        </div>
+
+      }
+    } @else {
+      <div class="search-skeleton-list" aria-label="Loading search results" aria-busy="true">
+        @for (item of [1, 2, 3, 4, 5]; track item) {
+          <div class="search-skeleton">
+            <div class="search-skeleton__image"></div>
+            <div class="search-skeleton__content">
+              <span class="search-skeleton__line search-skeleton__line--short"></span>
+              <span class="search-skeleton__line"></span>
+              <span class="search-skeleton__line search-skeleton__line--medium"></span>
             </div>
           </div>
-        </div>
+        }
       </div>
-    </ng-template>
-  </p-dataview>
-
-  <p-paginator
-    [first]="first"
-    [rows]="rows"
-    [totalRecords]="totalRecords"
-    (onPageChange)="onPageChange($event)"
-  ></p-paginator>
-</div>
+    }
+  </section>
+</main>

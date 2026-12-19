@@ -51,4 +51,25 @@ describe('SearchLayout', () => {
     expect(component.inventorystatus({ ...product, isAvailable: false })).toBe('sold out');
     expect(component.getSeverity({ ...product, isAvailable: false })).toBe('danger');
   });
+
+  it('prefers the main product image and uses a placeholder when none exist', () => {
+    const product = {
+      id: 1,
+      name: 'Canvas bag',
+      description: '',
+      price: 2500,
+      priceTotal: 2500,
+      priceDiscount: 0,
+      isAvailable: true,
+      stockQuantity: 23,
+      rating: 4.5,
+      images: [
+        { id: 1, url: 'https://cdn.example.com/alternate.jpg', isMain: false },
+        { id: 2, url: 'https://cdn.example.com/main.jpg', isMain: true },
+      ],
+    };
+
+    expect(component.getMainImage(product)).toBe('https://cdn.example.com/main.jpg');
+    expect(component.getMainImage({ ...product, images: [] })).toBe('product-placeholder.svg');
+  });
 });

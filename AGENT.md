@@ -42,14 +42,14 @@ The Angular CLI uses npm as configured in `angular.json`.
 All application routes are standalone and lazy loaded in `src/app/app.routes.ts`.
 
 - `/`: paginated product catalog.
-- `/all-category`: category view placeholder or future category entry.
-- `/category-layout/:id`: products filtered by category.
-- `/search-layout/:srh`: paginated product search.
-- `/product-details/:id`: product detail and add-to-cart view.
+- `/categories`: category view placeholder or future category entry.
+- `/categories/:id`: products filtered by category.
+- `/search/:srh`: paginated product search.
+- `/products/:id`: product detail and add-to-cart view.
 - `/signup`: registration form.
 - `/signin`: login form.
-- `/cart-layout`: cart and checkout view; protected by `cartgardGuard`.
-- `/order-layout`: order history; protected by `cartgardGuard`.
+- `/cart`: cart and checkout view; protected by `cartgardGuard`.
+- `/orders`: order history; protected by `cartgardGuard`.
 
 The guard currently allows access only when both `token` and `CartId` exist in `localStorage`.
 It does not redirect unauthorized users to `/signin`; when changing it, preserve or explicitly add intended redirect behavior.

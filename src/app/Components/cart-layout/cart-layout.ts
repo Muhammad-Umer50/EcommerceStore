@@ -203,7 +203,7 @@ export class CartLayout implements OnInit {
     this.orderService.CreateOrder(order).subscribe({
       next: () => {
         this.placingOrder.set(false);
-        this.router.navigate(['order-layout']);
+        this.router.navigate(['/orders']);
       },
       error: () => {
         this.placingOrder.set(false);

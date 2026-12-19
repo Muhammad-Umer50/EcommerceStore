@@ -34,6 +34,8 @@ describe('ProductsLayout', () => {
   };
 
   beforeEach(async () => {
+    localStorage.removeItem('products-layout-mode');
+
     await TestBed.configureTestingModule({
       imports: [ProductsLayout],
       providers: [
@@ -51,6 +53,10 @@ describe('ProductsLayout', () => {
     await fixture.whenStable();
   });
 
+  afterEach(() => {
+    localStorage.removeItem('products-layout-mode');
+  });
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });
@@ -58,6 +64,19 @@ describe('ProductsLayout', () => {
   it('uses the API result count and product data', () => {
     expect(component.totalRecords).toBe(27);
     expect(component.products()).toEqual([product]);
+  });
+
+  it('restores and persists the selected product layout', async () => {
+    component.onLayoutChange('list');
+    expect(localStorage.getItem('products-layout-mode')).toBe('list');
+
+    fixture.destroy();
+    fixture = TestBed.createComponent(ProductsLayout);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(component.layout).toBe('list');
   });
 
   it('updates the URL page and page size from paginator changes', () => {

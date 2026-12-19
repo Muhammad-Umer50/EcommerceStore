@@ -12,7 +12,7 @@ import { OverlayBadgeModule } from 'primeng/overlaybadge';
 import type { MenuItem } from 'primeng/api';
 import { CategoryService } from '../../Services/category-service';
 import { categoriesInterface } from '../../Interfaces/product-interface';
-import { catchError, of } from 'rxjs';
+import { catchError, distinctUntilChanged, of, Subject, switchMap } from 'rxjs';
 import { Suggestioninterface } from '../../Interfaces/suggestioninterface';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { TokenService } from '../../AuthServices/token-service';
@@ -69,15 +69,35 @@ export class Navbar implements OnInit {
   categoryItems: MenuItem[] = [];
   categoriesLoading = true;
   categoriesError = false;
+  private readonly suggestionQueries = new Subject<string>();
 
   profileItems: MenuItem[] = [
-    { label: 'My Orders', icon: 'pi pi-shopping-bag', routerLink: '/order-layout' },
+    { label: 'My Orders', icon: 'pi pi-shopping-bag', routerLink: '/orders' },
     { separator: true },
     { label: 'Sign out', icon: 'pi pi-sign-out', command: () => this.TokenService.logout()},
   ];
 
   ngOnInit(): void {
     this.loadCategories();
+    this.suggestionQueries.pipe(
+      distinctUntilChanged(),
+      switchMap(query => {
+        if (!query) {
+          return of([] as Suggestioninterface[]);
+        }
+
+        return this.SearchService.getSuggestionResult(query).pipe(
+          catchError((err: unknown) => {
+            console.error('Failed to load search suggestions', err);
+            return of([] as Suggestioninterface[]);
+          }),
+        );
+      }),
+      takeUntilDestroyed(this.destroyRef),
+    ).subscribe(res => {
+      this.suggestions = res;
+      this.cdr.detectChanges();
+    });
   }
 
   loadCategories(): void {
@@ -92,10 +112,10 @@ export class Navbar implements OnInit {
           ...categories.map((c) => ({
             label: c.name.trim(),
             icon: 'pi pi-tag',
-            routerLink: `/category-layout/${c.id}`,
+            routerLink: `/categories/${c.id}`,
           })),
           { separator: true },
-          { label: 'View all categories', icon: 'pi pi-th-large', routerLink: '/all-category' },
+          { label: 'View all categories', icon: 'pi pi-th-large', routerLink: '/categories' },
         ];
         this.categoriesLoading = false;
       },
@@ -121,7 +141,7 @@ export class Navbar implements OnInit {
     if (!query) {
       return;
     }
-    this.router.navigate(['/search-layout', query]);
+    this.router.navigate(['/search', query]);
   }
 
   searchTerm = '';
@@ -129,34 +149,18 @@ export class Navbar implements OnInit {
 
   search(event: AutoCompleteCompleteEvent): void {
     const query = event.query.trim().toLowerCase();
-    if (!query) {
-      this.suggestions = [];
-      return;
-    }
-
-    this.SearchService.getSuggestionResult(query)
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        catchError((err: unknown) => {
-          console.error('Failed to load search suggestions', err);
-          return of([] as Suggestioninterface[]);
-        }),
-      )
-      .subscribe(res => {
-        this.suggestions = res;
-        this.cdr.detectChanges();
-      });
+    this.suggestionQueries.next(query);
   }
 
   onSuggestionSelect(value: Suggestioninterface): void {
     this.searchTerm = value.name;
-    this.router.navigate(['/product-details', value.id]);
+    this.router.navigate(['/products', value.id]);
   }
 
   onCartClick(): void {
     if (this.TokenService.isLoggedin()) {
       this.cartClick.emit();
-      this.router.navigate(['/cart-layout']);
+      this.router.navigate(['/cart']);
       return;
     }
 

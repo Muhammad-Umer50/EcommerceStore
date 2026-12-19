@@ -1,96 +1,89 @@
 <main class="signin-page">
-<div class="card signin-card p-0! overflow-hidden rounded-2xl shadow-lg">
-    <div class="signin-layout flex flex-col md:flex-row">
-        <!-- Login Side -->
-        <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="signin-form w-full md:w-5/12 flex flex-col items-center justify-center gap-4 py-10 px-6">
-            <div class="signin-heading flex flex-col items-center gap-1 mb-2">
-                <i class="pi pi-lock text-3xl text-primary-500"></i>
-                <span class="text-xl font-semibold text-surface-900 dark:text-surface-0">Welcome Back</span>
-                <span class="text-sm text-surface-500 text-center">Log in to continue to your account</span>
-            </div>
+  <section class="signin-card" aria-labelledby="signin-title">
+    <span class="signin-glow signin-glow--one" aria-hidden="true"></span>
+    <span class="signin-glow signin-glow--two" aria-hidden="true"></span>
 
-            <div class="signin-field signin-field--email flex flex-col gap-2 w-full max-w-[17.35rem]">
-                <label for="email" class="text-sm font-medium">Username</label>
-                <span class="p-input-icon-left w-full">
-                    <i class="pi pi-user"></i>
-                    <input
-                        pInputText
-                        id="email"
-                        type="text"
-                        formControlName="email"
-                        class="w-full"
-                        placeholder="Enter your email"
-                        [class.ng-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
-                    />
-                </span>
-                @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
-                    <small class="text-red-500">
-                        @if (loginForm.get('email')?.errors?.['required']) {
-                            Username is required.
-                        } @else if (loginForm.get('email')?.errors?.['minlength']) {
-                            Username must be at least 3 characters.
-                        }
-                    </small>
-                }
-            </div>
+    <a class="signin-brand" routerLink="/" aria-label="CartProLab home">
+      <span class="signin-brand__mark"><i class="pi pi-shopping-bag" aria-hidden="true"></i></span>
+      <span>CartProLab</span>
+    </a>
 
-            <div class="signin-field signin-field--password flex flex-col gap-2 w-full max-w-[17.35rem]">
-                <div class="flex justify-between items-center">
-                    <label for="password" class="text-sm font-medium">Password</label>
-                    <a href="#" class="text-xs text-primary-500 hover:underline">Forgot?</a>
-                </div>
-                <span class="p-input-icon-left w-full">
-                    <i class="pi pi-key"></i>
-                    <input
-                        pInputText
-                        id="password"
-                        type="password"
-                        formControlName="password"
-                        class="w-full"
-                        placeholder="Enter your password"
-                        [class.ng-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
-                    />
-                </span>
-                @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
-                    <small class="text-red-500">
-                        @if (loginForm.get('password')?.errors?.['required']) {
-                            Password is required.
-                        } @else if (loginForm.get('password')?.errors?.['minlength']) {
-                            Password must be at least 6 characters.
-                        }
-                    </small>
-                }
-            </div>
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="signin-form">
+      <header class="signin-heading">
+        <p class="signin-eyebrow">Welcome back</p>
+        <h1 id="signin-title">Sign in to your account</h1>
+        <p>Pick up right where you left off.</p>
+      </header>
 
-            <p-button
-                type="submit"
-                label="Login"
-                icon="pi pi-user"
-                class="signin-submit w-full max-w-[17.35rem] mt-2"
-                styleClass="w-full mx-auto !py-3 !font-semibold !rounded-lg"
-            />
-        </form>
-
-        <!-- Divider -->
-        <div class="w-full md:w-2/12 flex items-center justify-center py-2 md:py-0">
-            <p-divider layout="vertical" class="hidden! md:flex!">
-                <span class="bg-surface-100 dark:bg-surface-800 text-surface-500 text-xs font-bold px-3 py-1 rounded-full">OR</span>
-            </p-divider>
-            <p-divider layout="horizontal" class="flex! md:hidden!" align="center">
-                <span class="bg-surface-100 dark:bg-surface-800 text-surface-500 text-xs font-bold px-3 py-1 rounded-full">OR</span>
-            </p-divider>
+      <div class="signin-field signin-field--email">
+        <label for="email">Email or username</label>
+        <div class="signin-control">
+          <i class="pi pi-user" aria-hidden="true"></i>
+          <input
+            pInputText
+            id="email"
+            type="text"
+            formControlName="email"
+            autocomplete="username"
+            placeholder="Enter your email or username"
+            [class.ng-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+          />
         </div>
+        @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+          <small class="signin-error">
+            @if (loginForm.get('email')?.errors?.['required']) {
+              Username is required.
+            } @else if (loginForm.get('email')?.errors?.['minlength']) {
+              Username must be at least 3 characters.
+            }
+          </small>
+        }
+      </div>
 
-        <!-- Sign Up Side -->
-        <div class="signin-promo w-full md:w-5/12 flex flex-col items-center justify-center gap-4 py-10 px-6 ">
-            <div class="signin-promo__heading flex flex-col items-center gap-1 mb-2 text-center">
-                <i class="pi pi-sparkles text-3xl text-purple-500"></i>
-                <span class="text-xl font-semibold text-surface-900 dark:text-surface-0">New Here?</span>
-                <span class="text-sm text-surface-500">Create an account, it only takes a minute</span>
-            </div>
-
-            <p-button (click)="gotosignup()" label="Sign Up" icon="pi pi-user-plus" severity="primary" class="w-full max-w-[17.35rem]" styleClass="w-full mx-auto !py-3 !font-semibold !rounded-lg" outlined="true" />
+      <div class="signin-field signin-field--password">
+        <label for="password">Password</label>
+        <div class="signin-control">
+          <i class="pi pi-key" aria-hidden="true"></i>
+          <input
+            pInputText
+            id="password"
+            type="password"
+            formControlName="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            [class.ng-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+          />
         </div>
-    </div>
-</div>
+        @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+          <small class="signin-error">
+            @if (loginForm.get('password')?.errors?.['required']) {
+              Password is required.
+            } @else if (loginForm.get('password')?.errors?.['minlength']) {
+              Password must be at least 3 characters.
+            }
+          </small>
+        }
+      </div>
+
+      @if (errorMessage()) {
+        <p class="signin-server-error" role="alert">{{ errorMessage() }}</p>
+      }
+
+      <p-button
+        type="submit"
+        label="Sign in"
+        icon="pi pi-arrow-right"
+        iconPos="right"
+        [loading]="loading()"
+        styleClass="signin-submit"
+      />
+
+      <p class="signin-signup">
+        New here?
+        <a routerLink="/signup">Create an account <i class="pi pi-arrow-up-right" aria-hidden="true"></i></a>
+      </p>
+    </form>
+
+    <p class="signin-secure"><i class="pi pi-shield" aria-hidden="true"></i> Secure sign in, every time</p>
+  </section>
 </main>

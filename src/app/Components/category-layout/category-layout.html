@@ -45,7 +45,7 @@
                 <article class="category-card" [class.category-card--unavailable]="getSeverity(product) === 'danger'">
                   <a
                     class="category-card__image-link"
-                    [routerLink]="['/product-details', product.id]"
+                    [routerLink]="['/products', product.id]"
                     [attr.aria-label]="'View ' + product.name"
                   >
                     <div class="category-card__image-wrap">
@@ -81,7 +81,7 @@
                       <span class="category-card__price">{{ product.price | currency: 'PKR':'Rs. ':'1.0-0' }}</span>
                       <a
                         class="category-card__action"
-                        [routerLink]="['/product-details', product.id]"
+                        [routerLink]="['/products', product.id]"
                         [attr.aria-label]="'View details for ' + product.name"
                       >
                         View details <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
